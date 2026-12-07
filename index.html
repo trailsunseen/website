@@ -52,16 +52,29 @@ input[type=date]{text-align:left;-webkit-appearance:none;appearance:none}input[t
 .top .lg{display:flex;align-items:center;gap:10px;text-decoration:none}
 .top .lg img{height:108px;width:auto;background:#fff8ee;border-radius:16px;padding:5px 9px;box-shadow:0 4px 14px rgba(0,0,0,.12);transition:height .3s}
 .top.solid .lg img{height:68px;box-shadow:none}
-@media(max-width:760px){.top .lg img{height:62px;padding:4px 7px;border-radius:12px}.top.solid .lg img{height:52px}}
+@media(max-width:760px){.top .lg img{height:66px;padding:0;border-radius:0;background:none;box-shadow:none;filter:drop-shadow(0 2px 8px rgba(0,0,0,.45))}.top.solid .lg img{height:52px}}
 @media(max-width:760px){.top{transition:transform .3s}.top.solid{transform:translateY(-110%);background:transparent;box-shadow:none;backdrop-filter:none}}
 .top nav{display:flex;gap:22px;align-items:center}
 .top nav a{color:#fff;text-decoration:none;font-weight:700;font-size:15px}
 .top.solid nav a{color:var(--teal2)}
 .top nav .btn{min-height:42px;padding:0 18px;font-size:15px;color:#fff}
 @media(max-width:760px){.top nav{display:none}}
+/* desktop: slim horizontal logo on a cream strip, aligned with the hero copy (mobile unchanged) */
+.lg2{display:none}
+@media(min-width:761px){
+header.top{padding:22px calc(max(0px,(100vw - 1200px)/2) + max(5vw,18px))}
+header.top.solid{padding-top:10px;padding-bottom:10px}
+.top .lg{display:none}
+.lg2{display:flex;align-items:center;gap:12px;text-decoration:none}
+.lg2 .em{height:56px;width:auto;filter:drop-shadow(0 2px 8px rgba(0,0,0,.35))}
+.lg2 b{font:800 33px/1 "Baloo 2",sans-serif;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.35);padding-top:6px;white-space:nowrap}
+.lg2 b i{font-style:normal;font-size:.7em;color:#ffb066;margin-right:.06em}
+.top.solid .lg2 .em{height:44px;filter:none}.top.solid .lg2 b{font-size:28px;color:#13564e;text-shadow:none}.top.solid .lg2 b i{color:#e86e26}
+.hcopy{padding-top:clamp(150px,20vh,190px)}
+}
 </style>
 <header class="top" id="top">
-  <a class="lg" href="#home" aria-label="Parikrama home"><img src="logo.png" alt="Parikrama"></a>
+  <a class="lg" href="#home" aria-label="goParikrama home"><img src="logo-white.png" alt="goParikrama"></a><a class="lg2" href="#home" aria-label="goParikrama home"><img class="em" src="emblem.png" alt=""><b><i>go</i>Parikrama</b></a>
   <nav><a href="#journeys">Journeys</a><a href="#care">Why us</a><a href="#how">How it works</a><a href="#faq">FAQs</a><a class="btn b-saff" href="#enquire" data-open="">Plan trip</a></nav>
 </header>
 
@@ -254,7 +267,7 @@ footer small{display:block;margin-top:6px;color:#9fb9b5}footer .pl a{display:blo
 @media(min-width:761px){footer{padding-bottom:44px}}
 </style>
 <footer><div class="wrap">
-  <div><img src="logo.png" alt="Parikrama"></div>
+  <div><img src="logo.png" alt="goParikrama"></div>
   <div>Call or WhatsApp<br><a href="https://wa.me/917975591302" target="_blank" rel="noopener">+91 79755 91302</a><small>Mon–Sat, 9 AM to 8 PM</small></div>
   <div class="pl"><a href="#privacy">Privacy policy</a><a href="#terms">Terms and cancellations</a><small>© 2026 Parikrama</small></div>
 </div></footer>
