@@ -339,8 +339,10 @@ def test_64_privacy_and_terms_open_and_close(page, device):
 # ───────────────────────── 8. Content, brand and sharing ─────────────────────────
 
 def test_70_brand_and_wording(page, device):
-    """Only the Parikrama brand; no old names, Bengaluru-only wording or broken template text."""
-    text = page.evaluate("document.body.innerText") + page.title()
+    """Everywhere on the page says Parikrama. Only the logo itself (image and its wordmark) may read goParikrama."""
+    text = page.evaluate("""() => { let t = document.body.innerText;
+      for (const e of document.querySelectorAll('.lg, .lg2')) { const w = e.innerText.trim(); if (w) t = t.replace(w, ''); }
+      return t; }""") + page.title()
     found = [w for w in BANNED if (w in text if w in ("NaN", "undefined") else w.lower() in text.lower())]
     assert not found, f"unwanted words on the page: {found}"
     assert page.title().startswith("Parikrama")
