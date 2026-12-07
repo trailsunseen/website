@@ -205,15 +205,18 @@ svg.i{width:22px;height:22px;flex:none}
 .step b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--sun);color:var(--teal2);font:800 20px "Baloo 2";margin-bottom:12px}
 .step h3{font-size:21px}
 .step p{margin:6px 0 0;color:#d6e7e4}
-@media(max-width:900px){.steps{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(230px,72%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-right:calc(-1*max(5vw,18px));padding-right:max(5vw,18px)}.step{scroll-snap-align:start}}
+.steps::before{content:"";position:absolute;left:12%;right:12%;top:44px;height:2px;background:rgba(244,182,58,.45);z-index:0}
+.steps{position:relative}.step{text-align:center}.step b{position:relative;z-index:1;margin-left:auto;margin-right:auto}
+@media(max-width:900px){.steps{gap:10px;margin-top:26px}.step{padding:16px 12px;border-radius:16px;text-align:center}.step b{margin:0 auto 10px}.step h3{font-size:18px}.step p{font-size:14px}.steps::before{top:38px}}
+@media(max-width:560px){.steps{gap:6px}.step{background:none;border:0;padding:0 2px}.step b{width:38px;height:38px;font-size:17px}.step h3{font-size:15px;line-height:1.15}.step p{font-size:13px;line-height:1.35;margin-top:4px}.steps::before{top:19px}}
 </style>
 <section class="band how" id="how"><div class="wrap">
   <h2>How it works</h2>
   <div class="steps">
-    <div class="step"><b>1</b><h3>Pick a journey</h3><p>Choose a circuit, your month and how many of you are travelling.</p></div>
-    <div class="step"><b>2</b><h3>We call you</h3><p>Our team calls within a day to talk through dates, rooms and any special needs.</p></div>
-    <div class="step"><b>3</b><h3>We arrange it all</h3><p>Flights, stays, vehicle, darshan and aarti bookings, meals and your coordinator.</p></div>
-    <div class="step"><b>4</b><h3>Travel together</h3><p>Join a group of up to 12 fellow pilgrims and come home with blessings.</p></div>
+    <div class="step"><b>1</b><h3>Pick a journey</h3><p>Choose the trip, date and travellers.</p></div>
+    <div class="step"><b>2</b><h3>We call you</h3><p>Within a day, to plan the details with you.</p></div>
+    <div class="step"><b>3</b><h3>We arrange it all</h3><p>Stays, transport, darshans and meals.</p></div>
+    <div class="step"><b>4</b><h3>Travel together</h3><p>With up to 12 fellow pilgrims.</p></div>
   </div>
 </div></section>
 
