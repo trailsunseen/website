@@ -44,7 +44,7 @@ svg.i{width:22px;height:22px;flex:none}
 .top .lg{display:flex;align-items:center;gap:10px;text-decoration:none}
 .top .lg img{height:108px;width:auto;background:#fff8ee;border-radius:16px;padding:5px 9px;box-shadow:0 4px 14px rgba(0,0,0,.12);transition:height .3s}
 .top.solid .lg img{height:68px;box-shadow:none}
-@media(max-width:760px){.top .lg img{height:84px}.top.solid .lg img{height:58px}}
+@media(max-width:760px){.top .lg img{height:62px;padding:4px 7px;border-radius:12px}.top.solid .lg img{height:52px}}
 .top nav{display:flex;gap:22px;align-items:center}
 .top nav a{color:#fff;text-decoration:none;font-weight:700;font-size:15px}
 .top.solid nav a{color:var(--teal2)}
@@ -66,7 +66,7 @@ svg.i{width:22px;height:22px;flex:none}
 .rays{position:absolute;left:50%;bottom:24%;width:120vmax;height:120vmax;transform:translate(-50%,50%);z-index:-2;background:repeating-conic-gradient(from 0deg,rgba(255,230,160,.10) 0 4deg,transparent 4deg 14deg);border-radius:50%;animation:spin 90s linear infinite;mask:radial-gradient(circle,#000 0,transparent 60%)}
 @keyframes spin{to{transform:translate(-50%,50%) rotate(360deg)}}
 .scenes{position:absolute;inset:0;z-index:-1;background:#3a2030}
-.scene{position:absolute;inset:0;opacity:0;background-size:cover;background-position:center 60%;animation:fade 30s infinite,zoom 30s linear infinite}
+.scene{position:absolute;inset:0;opacity:0;background-image:var(--d);background-size:cover;background-position:center 60%;animation:fade 30s infinite,zoom 30s linear infinite}
 @keyframes zoom{0%{transform:scale(1.02)}20%{transform:scale(1.12)}100%{transform:scale(1.12)}}
 .scene:nth-child(1){animation-delay:0s}.scene:nth-child(2){animation-delay:6s}.scene:nth-child(3){animation-delay:12s}.scene:nth-child(4){animation-delay:18s}.scene:nth-child(5){animation-delay:24s}
 @keyframes fade{0%{opacity:0}4%{opacity:1}20%{opacity:1}25%{opacity:0}100%{opacity:0}}
@@ -76,7 +76,7 @@ svg.i{width:22px;height:22px;flex:none}
 .birds{position:absolute;top:22%;left:-10%;width:120px;z-index:-1;animation:fly 26s linear infinite;opacity:.7}
 @keyframes fly{to{transform:translate(130vw,-40px)}}
 .shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(25,18,30,.62) 0%,rgba(25,18,30,.30) 45%,rgba(0,0,0,0) 70%),linear-gradient(180deg,rgba(20,15,30,.35) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 70%,rgba(12,24,28,.55) 100%)}
-@media(max-width:760px){.shade{background:linear-gradient(180deg,rgba(25,18,30,.55) 0%,rgba(25,18,30,.35) 55%,rgba(12,24,28,.6) 100%)}}
+@media(max-width:760px){.scene{background-image:var(--m);background-position:var(--mp)}.shade{background:linear-gradient(180deg,rgba(25,18,30,.28) 0%,rgba(25,18,30,0) 18%,rgba(25,18,30,0) 38%,rgba(20,16,24,.55) 55%,rgba(12,20,24,.82) 100%)}.hero{justify-content:flex-end!important}.hero p.sub{display:none}.hero h1{font-size:34px;margin-bottom:14px}}
 .hcopy{padding:clamp(128px,17vh,150px) max(5vw,18px) 60px;max-width:1200px;margin:0 auto;width:100%}
 .hero h1{font-size:clamp(38px,5.2vw,66px);font-weight:800;max-width:20ch;text-shadow:0 3px 24px rgba(0,0,0,.25)}
 .hero p.sub{font-size:clamp(17px,1.6vw,20px);max-width:44ch;margin:12px 0 24px;color:#fff4e2;text-shadow:0 2px 12px rgba(0,0,0,.3)}
@@ -105,16 +105,16 @@ svg.i{width:22px;height:22px;flex:none}
 .miss span,.miss>label{color:#b3261e!important}.search .miss{background:#fdecea;border-radius:14px}.f.miss select,.f.miss input,.f.miss .tvb{border-color:#b3261e}
 .serr{grid-column:1/-1;color:#b3261e;font:700 13px Mulish;padding:4px 16px 2px;margin:0}
 .search .btn{min-height:58px;border-radius:16px;font-size:17px}
-@media(max-width:760px){.tvp{left:auto;right:-8px;width:min(290px,86vw)}.search{grid-template-columns:1fr 1fr;border-radius:18px}.search label:first-of-type{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--line)}.search label:nth-of-type(2){border-right:1px solid var(--line)}.search .btn{grid-column:1/-1;margin-top:6px}.hero{min-height:100svh}.hcopy{padding-top:112px;padding-bottom:120px}.place{bottom:74px}}
+@media(max-width:760px){.tvp{left:auto;right:-8px;width:min(290px,86vw)}.search{grid-template-columns:1fr 1fr;border-radius:18px}.search label:first-of-type{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--line)}.search label:nth-of-type(2){border-right:1px solid var(--line)}.search .btn{grid-column:1/-1;margin-top:6px}.hero{min-height:100svh}.hcopy{padding-top:112px;padding-bottom:96px}.place{bottom:auto;top:84px}}
 </style>
 <section class="hero" id="home">
   
   <div class="scenes" aria-hidden="true">
-    <div class="scene" style="background-image:url(img/h-kashi.jpg)"></div>
-    <div class="scene" style="background-image:url(img/h-madurai.jpg)"></div>
-    <div class="scene" style="background-image:url(img/h-puri.jpg)"></div>
-    <div class="scene" style="background-image:url(img/h-rishikesh.jpg)"></div>
-    <div class="scene" style="background-image:url(img/h-somnath.jpg)"></div>
+    <div class="scene" style="--d:url(img/h-kashi.jpg);--m:url(img/h-kashi.jpg);--mp:80% 50%"></div>
+    <div class="scene" style="--d:url(img/h-madurai.jpg);--m:url(img/h-madurai.jpg);--mp:88% 50%"></div>
+    <div class="scene" style="--d:url(img/h-puri.jpg);--m:url(img/h-puri.jpg);--mp:84% 50%"></div>
+    <div class="scene" style="--d:url(img/h-rishikesh.jpg);--m:url(img/h-rishikesh.jpg);--mp:76% 50%"></div>
+    <div class="scene" style="--d:url(img/h-somnath.jpg);--m:url(img/h-somnath.jpg);--mp:70% 50%"></div>
   </div>
   <div class="shade"></div>
   <span class="place">Kashi, Varanasi</span><span class="place">Meenakshi Amman, Madurai</span><span class="place">Jagannath, Puri</span><span class="place">Rishikesh, on the Ganga</span><span class="place">Somnath, Gujarat</span>
