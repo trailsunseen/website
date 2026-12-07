@@ -465,7 +465,10 @@ const fill=(el,opts,v)=>{el.innerHTML=opts.map(([a,b])=>`<option value="${a}">${
 const $=s=>document.querySelector(s);
 fill($('#s-j'),jopts);fill($('#e-j'),jopts);
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-const tmr=new Date();tmr.setDate(tmr.getDate()+1);for(const id of ['#s-m','#e-m'])$(id).min=ymd(tmr);
+const LAUNCH='2027-01-05'; // first departures; after launch the default becomes today + 14 days
+const plus=n=>{const d=new Date();d.setDate(d.getDate()+n);return ymd(d)};
+const minD=plus(1)>LAUNCH?plus(1):LAUNCH, defD=plus(14)>LAUNCH?plus(14):LAUNCH;
+for(const id of ['#s-m','#e-m']){$(id).min=minD;$(id).value=defD}
 const nice=v=>{if(!v)return'any date';const [y,m,d]=v.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'})};
 const jname=id=>{const j=J.find(x=>x.id===id);return j?T(j):''};
 const paxT=v=>{const [a,c]=String(v||'2,0').split(',').map(Number);return `${a} adult${a>1?'s':''}`+(c?`, ${c} child${c>1?'ren':''}`:'')};
