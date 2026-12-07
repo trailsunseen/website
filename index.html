@@ -3,367 +3,550 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trails Unseen: holidays your dog is invited to</title>
-<meta name="description" content="Hand-planned trips from Bengaluru for you, your family and your dog. Stays that truly welcome dogs, every meal and the car arranged, and a vet a phone call away. You just pack the leash.">
-<!-- v2 is a draft beside the live site. Remove this line when v2 replaces the home page. -->
+<title>goparikrama · Temple journeys</title>
+<meta name="description" content="Small-group temple journeys from Bengaluru to Kashi, Ujjain, Haridwar, Puri, Dwarka, Vrindavan and more, with darshan arranged, vegetarian meals, comfortable stays and a gentle pace.">
+<meta property="og:title" content="goparikrama · Temple journeys, at a gentle pace">
+<meta property="og:description" content="Small-group pilgrimages from Bengaluru with darshan arranged, vegetarian meals, a coordinator and an unhurried pace.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Trails Unseen">
-<meta property="og:title" content="Trails Unseen: holidays your dog is invited to">
-<meta property="og:description" content="Hand-planned trips from Bengaluru for you, your family and your dog. Stays that truly welcome dogs, every meal and the car arranged, and a vet a phone call away. You just pack the leash.">
-<meta property="og:image" content="https://trailsunseen.com/v2-story/img/og-hero.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A golden retriever bounding across a grassy hilltop at golden hour towards a laughing little girl">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://trailsunseen.com/v2-story/img/og-hero.jpg">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon.ico" sizes="32x32">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#fffdf7">
+<meta name="theme-color" content="#E8742B">
+<link rel="icon" type="image/png" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="v2/styles.css?v=51">
-<link rel="stylesheet" href="v2-story/story.css?v=9">
-<script>document.documentElement.className = 'js';</script>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, joyful, reassuring — a festival morning, not a temple trust
+   IDEA: a sunrise darshan; the page behaves like the first light over a ghat
+   PICTURE: an animated dawn sky with temple silhouettes from across India fading one into the next
+   COLOUR and TYPE: logo saffron, sun gold, deep teal, coral; Baloo 2 headings (echoes the logo), Mulish text
+   LAYOUT: full-bleed sunrise hero with search, care band, journeys grid, journey sheet, steps, FAQs, footer */
+:root{color-scheme:light;--bg:#fff8ee;--paper:#fffdf8;--ink:#23312f;--soft:#5d6b68;--teal:#1f5e5b;--teal2:#16484a;--saff:#e8742b;--sun:#f4b63a;--coral:#e4573d;--line:#efdfc6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Mulish,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.bal{font-family:"Baloo 2",Mulish,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4.2vw,46px);color:var(--teal2);font-weight:700}
+.band{padding:clamp(48px,6vw,88px) max(5vw,18px)}
+.wrap{max-width:1200px;margin:0 auto}
+.lede{color:var(--soft);font-size:17px;max-width:62ch;margin:12px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font:700 16px Mulish,sans-serif;cursor:pointer;text-decoration:none}
+.b-saff{background:var(--saff);color:#fff;box-shadow:0 6px 18px rgba(232,116,43,.35)}.b-saff:hover{background:#d8641d}
+.b-ghost{background:#fff;color:var(--teal2);border:1.5px solid var(--line)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+svg.i{width:22px;height:22px;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 
-<header class="top">
-  <div class="wrap top-row">
-    <a class="logo" href="./" aria-label="Trails Unseen, home">
-      <svg viewBox="0 0 120 120" aria-hidden="true">
-        <clipPath id="logo-clip"><circle cx="60" cy="60" r="60"/></clipPath>
-        <g clip-path="url(#logo-clip)">
-          <rect width="120" height="120" fill="#fef3c7"/>
-          <g stroke="#d97706" stroke-width="4.5" stroke-linecap="round"><line x1="56.1" y1="52.5" x2="49.2" y2="48.5"/><line x1="64.5" y1="44.1" x2="60.5" y2="37.2"/><line x1="76" y1="41" x2="76" y2="33"/><line x1="87.5" y1="44.1" x2="91.5" y2="37.2"/><line x1="95.9" y1="52.5" x2="102.8" y2="48.5"/></g>
-          <circle cx="76" cy="64" r="17" fill="#f59e0b"/>
-          <path d="M0 74 C 28 58, 52 60, 78 70 C 94 76, 108 72, 120 64 V120 H0 Z" fill="#22c55e"/>
-          <path d="M0 90 C 36 72, 74 72, 120 88 V120 H0 Z" fill="#15803d"/>
-          <path d="M40 120 C 50 108, 80 106, 68 96 C 62 91, 66 86, 72 82" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
-        </g>
-        <circle cx="60" cy="60" r="58.5" fill="none" stroke="#0f2f24" stroke-width="3"/>
-      </svg>
-      <span>Trails <b>Unseen</b></span>
-    </a>
-    <a class="btn btn-small top-cta" href="#form"><svg class="btn-paw" aria-hidden="true"><use href="#paw"/></svg>Plan your trip</a>
-  </div>
+<!-- ============ HEADER ============ -->
+<style>
+.top{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,16px);transition:background .3s,box-shadow .3s}
+.top.solid{background:rgba(255,248,238,.96);box-shadow:0 2px 16px rgba(60,40,10,.08);backdrop-filter:blur(8px)}
+.top .lg{display:flex;align-items:center;gap:10px;text-decoration:none}
+.top .lg img{height:108px;width:auto;background:#fff8ee;border-radius:16px;padding:5px 9px;box-shadow:0 4px 14px rgba(0,0,0,.12);transition:height .3s}
+.top.solid .lg img{height:68px;box-shadow:none}
+@media(max-width:760px){.top .lg img{height:84px}.top.solid .lg img{height:58px}}
+.top nav{display:flex;gap:22px;align-items:center}
+.top nav a{color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+.top.solid nav a{color:var(--teal2)}
+.top nav .btn{min-height:42px;padding:0 18px;font-size:15px;color:#fff}
+@media(max-width:760px){.top nav{display:none}}
+</style>
+<header class="top" id="top">
+  <a class="lg" href="#home" aria-label="goparikrama home"><img src="logo.png" alt="goparikrama"></a>
+  <nav><a href="#care">Why us</a><a href="#journeys">Journeys</a><a href="#how">How it works</a><a href="#faq">FAQs</a><a class="btn b-saff" href="#enquire" data-open="">Plan trip</a></nav>
 </header>
 
-<!-- The paw print used by the map route, the list marks and the side list. Decorative. -->
-<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
-  <symbol id="paw" viewBox="0 0 40 44">
-    <ellipse cx="7.5" cy="19" rx="4.2" ry="5.8" transform="rotate(-22 7.5 19)"/>
-    <ellipse cx="15.5" cy="9" rx="4.5" ry="6.2" transform="rotate(-7 15.5 9)"/>
-    <ellipse cx="24.5" cy="9" rx="4.5" ry="6.2" transform="rotate(7 24.5 9)"/>
-    <ellipse cx="32.5" cy="19" rx="4.2" ry="5.8" transform="rotate(22 32.5 19)"/>
-    <path d="M20 21c-6.2 0-11.8 6.2-11.8 12.8 0 4.600 3.5 7.2 7.2 7.2 2 0 3.100-.9 4.600-.9s2.600.9 4.600.9c3.700 0 7.2-2.600 7.2-7.2C31.8 27.2 26.2 21 20 21z"/>
-  </symbol>
-</svg>
+<!-- ============ HERO: animated sunrise "film" ============ -->
+<style>
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden;color:#fff;isolation:isolate}
+.sky{position:absolute;inset:0;z-index:-3;background:linear-gradient(180deg,#2a2a5c 0%,#7a3b6b 34%,#e8742b 62%,#f4b63a 78%,#ffd98a 100%);animation:dawn 18s ease-in-out infinite alternate}
+@keyframes dawn{0%{filter:saturate(.9) brightness(.78)}100%{filter:saturate(1.15) brightness(1.06)}}
+.sun{position:absolute;left:50%;bottom:22%;width:clamp(180px,26vw,340px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,40%);background:radial-gradient(circle,#fff4c9 0%,#ffd36b 45%,rgba(255,180,60,.0) 72%);z-index:-2;animation:rise 18s ease-in-out infinite alternate}
+@keyframes rise{0%{transform:translate(-50%,55%)}100%{transform:translate(-50%,-6%)}}
+.rays{position:absolute;left:50%;bottom:24%;width:120vmax;height:120vmax;transform:translate(-50%,50%);z-index:-2;background:repeating-conic-gradient(from 0deg,rgba(255,230,160,.10) 0 4deg,transparent 4deg 14deg);border-radius:50%;animation:spin 90s linear infinite;mask:radial-gradient(circle,#000 0,transparent 60%)}
+@keyframes spin{to{transform:translate(-50%,50%) rotate(360deg)}}
+.scenes{position:absolute;inset:0;z-index:-1;background:#3a2030}
+.scene{position:absolute;inset:0;opacity:0;background-size:cover;background-position:center 60%;animation:fade 30s infinite,zoom 30s linear infinite}
+@keyframes zoom{0%{transform:scale(1.02)}20%{transform:scale(1.12)}100%{transform:scale(1.12)}}
+.scene:nth-child(1){animation-delay:0s}.scene:nth-child(2){animation-delay:6s}.scene:nth-child(3){animation-delay:12s}.scene:nth-child(4){animation-delay:18s}.scene:nth-child(5){animation-delay:24s}
+@keyframes fade{0%{opacity:0}4%{opacity:1}20%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@keyframes drift{0%{transform:translateX(-50%) scale(1.04)}100%{transform:translateX(-52%) scale(1.1)}}
+.place{position:absolute;right:max(5vw,16px);bottom:18px;font:600 13px Mulish;opacity:0;animation:fade 30s infinite;color:#fff3dc;letter-spacing:.02em}
+.place:nth-of-type(1){animation-delay:0s}.place:nth-of-type(2){animation-delay:6s}.place:nth-of-type(3){animation-delay:12s}.place:nth-of-type(4){animation-delay:18s}.place:nth-of-type(5){animation-delay:24s}
+.birds{position:absolute;top:22%;left:-10%;width:120px;z-index:-1;animation:fly 26s linear infinite;opacity:.7}
+@keyframes fly{to{transform:translate(130vw,-40px)}}
+.shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(25,18,30,.62) 0%,rgba(25,18,30,.30) 45%,rgba(0,0,0,0) 70%),linear-gradient(180deg,rgba(20,15,30,.35) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 70%,rgba(12,24,28,.55) 100%)}
+@media(max-width:760px){.shade{background:linear-gradient(180deg,rgba(25,18,30,.55) 0%,rgba(25,18,30,.35) 55%,rgba(12,24,28,.6) 100%)}}
+.hcopy{padding:clamp(128px,17vh,150px) max(5vw,18px) 60px;max-width:1200px;margin:0 auto;width:100%}
+.hero h1{font-size:clamp(38px,5.2vw,66px);font-weight:800;max-width:20ch;text-shadow:0 3px 24px rgba(0,0,0,.25)}
+.hero p.sub{font-size:clamp(17px,1.6vw,20px);max-width:44ch;margin:12px 0 24px;color:#fff4e2;text-shadow:0 2px 12px rgba(0,0,0,.3)}
+.search{display:grid;grid-template-columns:1.5fr 1fr .8fr auto;gap:0;background:#fff;border-radius:22px;padding:8px;box-shadow:0 18px 50px rgba(0,0,0,.28);color:var(--ink);max-width:980px}
+.search label{display:flex;flex-direction:column;padding:8px 16px;border-right:1px solid var(--line)}
 
-<!-- Side list (wide screens only): a paw marks the section you are reading. -->
-<nav class="rail" aria-label="On this page">
-  <a href="#days"><svg aria-hidden="true"><use href="#paw"/></svg><span>For your dog</span></a>
-  <a href="#handled"><svg aria-hidden="true"><use href="#paw"/></svg><span>Taken care of</span></a>
-  <a href="#trips"><svg aria-hidden="true"><use href="#paw"/></svg><span>Where we go</span></a>
-  <a href="#whiskey"><svg aria-hidden="true"><use href="#paw"/></svg><span>Whiskey</span></a>
-  <a href="#said"><svg aria-hidden="true"><use href="#paw"/></svg><span>Families</span></a>
-  <a href="#form"><svg aria-hidden="true"><use href="#paw"/></svg><span>Your dog</span></a>
-</nav>
-
-<main>
-
-<!-- 1. HERO -->
-<section class="hero" aria-labelledby="hero-title">
-  <div class="wrap hero-text">
-    <h1 id="hero-title">Finally, a holiday your dog is invited to.</h1>
-    <p class="hero-sub">Hand-planned trips from Bengaluru for you, your family and your dog. We find stays that truly welcome dogs, arrange every meal and the car, and keep a vet a phone call away. You just pack the leash.</p>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="#form"><svg class="btn-paw" aria-hidden="true"><use href="#paw"/></svg>Plan your trip</a>
-    </div>
+.search span{font-size:12px;font-weight:700;color:var(--saff)}
+.search input[type=date]{border:0;background:transparent;font:600 16px Mulish;color:var(--ink);padding:2px 0;min-height:30px;width:100%}
+.search select{border:0;background:transparent;font:600 16px Mulish;color:var(--ink);padding:2px 0;min-height:30px;width:100%;cursor:pointer}
+.mb{display:none!important}@media(max-width:760px){.dk{display:none!important}.mb{display:inline-flex!important}}
+.tv{position:relative;display:flex;flex-direction:column;padding:8px 16px}
+.f.tv{padding:0}
+.tvb{border:0;background:transparent;font:600 16px Mulish;color:var(--ink);text-align:left;padding:2px 0;min-height:30px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tvb::after{content:" ▾";color:var(--soft);font-size:12px}
+.tvb.fld{border:1.5px solid var(--line);border-radius:14px;background:#fff;padding:12px 14px;min-height:48px}
+.tvp{position:absolute;z-index:20;top:calc(100% + 8px);right:0;width:290px;background:#fff;border-radius:18px;box-shadow:0 18px 44px rgba(0,0,0,.22);padding:14px 18px;color:var(--ink)}
+.f .tvp{left:0;right:auto}
+.sr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.sr b{display:block;font-size:16px}.sr small{color:var(--soft);font-size:13px}
+.ct{display:flex;align-items:center;gap:12px}
+.ct button{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--saff);background:#fff;color:var(--saff);font:700 20px Mulish;cursor:pointer;line-height:1}
+.ct button:disabled{border-color:var(--line);color:#c9bba5;cursor:default}
+.ct output{min-width:18px;text-align:center;font-weight:800;font-size:17px}
+.tvp .note2{font-size:12.5px;color:var(--soft);margin:10px 0 0}
+.tvp .done2{margin-top:10px;width:100%;min-height:42px}
+.miss span,.miss>label{color:#b3261e!important}.search .miss{background:#fdecea;border-radius:14px}.f.miss select,.f.miss input,.f.miss .tvb{border-color:#b3261e}
+.serr{grid-column:1/-1;color:#b3261e;font:700 13px Mulish;padding:4px 16px 2px;margin:0}
+.search .btn{min-height:58px;border-radius:16px;font-size:17px}
+@media(max-width:760px){.tvp{left:auto;right:-8px;width:min(290px,86vw)}.search{grid-template-columns:1fr 1fr;border-radius:18px}.search label:first-of-type{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--line)}.search label:nth-of-type(2){border-right:1px solid var(--line)}.search .btn{grid-column:1/-1;margin-top:6px}.hero{min-height:100svh}.hcopy{padding-top:112px;padding-bottom:120px}.place{bottom:74px}}
+</style>
+<section class="hero" id="home">
+  
+  <div class="scenes" aria-hidden="true">
+    <div class="scene" style="background-image:url(img/h-kashi.jpg)"></div>
+    <div class="scene" style="background-image:url(img/h-madurai.jpg)"></div>
+    <div class="scene" style="background-image:url(img/h-puri.jpg)"></div>
+    <div class="scene" style="background-image:url(img/h-rishikesh.jpg)"></div>
+    <div class="scene" style="background-image:url(img/h-somnath.jpg)"></div>
   </div>
-
-  <figure class="hero-photo">
-    <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="v2/img/hero-ridge-poster.jpg"
-           width="1280" height="850" aria-label="A golden retriever and its owner sitting on a grassy hilltop, seen from behind, as mist drifts over the hills">
-      <source src="v2/img/hero-ridge.mp4" type="video/mp4">
-    </video>
-  </figure>
-  <!-- the picture ends in a line of hills, like the bands further down, never in a straight cut -->
-  <svg class="band-edge band-edge-bottom hero-edge" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 56 C 80 64, 150 74, 215 56 C 275 34, 305 10, 385 12 C 455 14, 490 46, 565 52 C 640 58, 665 76, 725 70 C 775 62, 795 22, 855 20 C 925 20, 965 44, 1035 50 C 1105 58, 1125 74, 1185 70 C 1245 60, 1255 20, 1325 18 C 1375 18, 1405 34, 1440 42 V80 H0 Z"/></svg>
-</section>
-
-
-<!-- 2. THE TRIP IS FOR YOUR DOG: the days, in pictures -->
-<section class="days" id="days" aria-labelledby="days-title">
-  <div class="wrap">
-    <h2 id="days-title">Their kind of holiday.</h2>
-    <p class="lede">Every day is planned around what your dog loves. Funnily enough, it's what you'll love too.</p>
-    <!--
-      These four are true of every trip (see "Every trip" and the safety promises in brief/FACTS.md). Nothing here names one destination.
-      The images are low-quality generated drafts (2026-11-19), not yet picked by the owners. See brief/PROMPTS.md.
-    -->
-    <!-- One pinned picture: it changes inside a single frame as each of the four lines passes (site.js). -->
-    <!-- Full-screen photo story: the picture fills the screen and holds while the four moments play (story.js). -->
-    <div class="story story-full" style="--n: 4">
-      <div class="stage">
-        <img class="i-walk is-on" src="v2/img/moment-1-walk.jpg" width="1200" height="800" alt="A golden retriever on a leash walking beside its owner on a path between coffee plants">
-        <img class="i-swim" src="v2-story/img/moment-2-swim.jpg?v=2" width="1536" height="1024" alt="A golden retriever swimming in a clear forest stream, mouth open in a happy pant">
-        <img class="i-slow" src="v2-story/img/moment-3-verandah.jpg?v=2" width="1536" height="1024" alt="A golden retriever asleep on the cool red floor of an old plantation verandah, beside bare feet and a tumbler of filter coffee">
-        <img class="i-view" src="v2-story/img/moment-4-ridge.jpg?v=2" width="1536" height="1024" alt="A man, a little girl and a golden retriever sitting on a ridge, seen from behind, watching the sun rise over misty hills">
-        <div class="shade" aria-hidden="true"></div>
-        <div class="bars" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
-        <p class="story-label" aria-hidden="true">A day on the trip</p>
-        <ol class="captions">
-          <li class="is-on"><span class="cap-n">1 of 4</span><h3>Mornings at sniffing speed.</h3><p>Slow walks down red-earth estate paths, with every interesting smell given the time it deserves.</p></li>
-          <li><span class="cap-n">2 of 4</span><h3>A swim, if they fancy one.</h3><p>Some dogs cannonball in. Some prefer to supervise from the bank. Both count.</p></li>
-          <li><span class="cap-n">3 of 4</span><h3>Long, lazy afternoons.</h3><p>A cool verandah floor, a cup of filter coffee, and nowhere either of you needs to be.</p></li>
-          <li><span class="cap-n">4 of 4</span><h3>Sunrise from the ridge.</h3><p>Up early while it's cool, to watch the valley below fill with light.</p></li>
-        </ol>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- 3. YOU PLAN NOTHING: what is arranged and what is checked, in five points. This band took in the old
-     "We go there before you do" section (round 12): its painting, its paw numbers and its line about phone calls. -->
-<section class="handled" id="handled" aria-labelledby="handled-title">
-  <svg class="band-edge band-edge-top" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 52 C 300 2, 620 12, 900 46 C 1100 70, 1280 58, 1440 22 V80 H0 Z"/></svg>
-  <div class="wrap handled-grid">
-    <div class="handled-head">
-      <h2 id="handled-title">You pack the leash. We handle the rest.</h2>
-      <p class="lede">Travelling with a dog usually means a dozen phone calls, a lot of hoping, and a stay that turns out to mean “pets on the lawn only”. We go and check, so you don't have to.</p>
-    </div>
-    <!-- The painting, and the painter: a drawn golden retriever with the brush in his mouth. It is a cartoon, never a
-         photo, and it shows what is checked (a stay and its fence, the water, a vet, the road in) at no particular place. -->
-    <!-- One photograph: the painter and the painting together (replaces the cut-out on a drawn sheet). -->
-    <div class="painting painting-photo">
-      <img class="painting-img" src="v2-story/img/painting-dog.jpg?v=2" width="1100" height="1467" loading="lazy" alt="A happy golden retriever sitting in a sunny garden with a paintbrush in its mouth and blue and yellow paint on its legs, beside an easel holding its own painting of a sun, a house, a tree and colourful paw prints, with paint pots and paw prints on the grass and misty hills behind.">
-      <p class="vetted"><svg aria-hidden="true"><use href="#paw"/></svg>Paw-approved</p>
-    </div>
-    <div class="handled-list">
-      <ol class="checks">
-        <li><span class="check-paw" aria-hidden="true"><svg><use href="#paw"/></svg><b>1</b></span><div><h3>Stays we've walked through ourselves.</h3><p>We visit every stay to check the fences, the floors and how the staff are with dogs. Your dog sleeps in your room, with you.</p></div></li>
-        <li><span class="check-paw" aria-hidden="true"><svg><use href="#paw"/></svg><b>2</b></span><div><h3>Every meal, sorted.</h3><p>Breakfast to dinner is planned for the whole trip. No hunting for a dog-friendly table when everyone's hungry.</p></div></li>
-        <li><span class="check-paw" aria-hidden="true"><svg><use href="#paw"/></svg><b>3</b></span><div><h3>Outings planned for four legs.</h3><p>Each day is shaped around your dog's energy, not a sightseeing checklist. We check the water before we ever suggest a swim.</p></div></li>
-        <li><span class="check-paw" aria-hidden="true"><svg><use href="#paw"/></svg><b>4</b></span><div><h3>Your own car and driver.</h3><p>A car just for your family, from your door and back. Your dog rides with you, never in a crate or the boot.</p></div></li>
-        <li><span class="check-paw" aria-hidden="true"><svg><use href="#paw"/></svg><b>5</b></span><div><h3>A vet on call, day and night.</h3><p>Someone who picks up at 2 a.m. If your dog needs to be seen, your driver takes you straight there.</p></div></li>
-      </ol>
-    </div>
-  </div>
-  <svg class="band-edge band-edge-bottom" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 C 260 74, 560 10, 860 38 C 1100 60, 1300 22, 1440 46 V80 H0 Z"/></svg>
-</section>
-
-
-<!-- 5. WHERE WE GO: the map, the list, and Coorg in short -->
-<section class="trips" id="trips" aria-labelledby="trips-title">
-  <div class="wrap">
-    <h2 id="trips-title">Where we go.</h2>
-    <!-- Ridge photo chosen by Shikhar, 2026-11-25 (ChatGPT). -->
-    <img class="trips-photo" src="v2-story/img/trips-ridge.jpg?v=2" width="1536" height="1024" loading="lazy"
-         alt="A golden retriever standing on a grassy ridge at sunrise, looking out over misty green hills">
-
-    <div class="trips-grid">
-      <!-- A sketch map. Places are in roughly their true positions; it is not to scale. -->
-      <svg class="map" viewBox="0 0 400 420" role="img"
-           aria-label="A sketch map. Bengaluru is on the right. Chikmagalur, Sakleshpur, Coorg and Wayanad are in the hills to the west. Hyderabad is to the north. A trail of paw prints runs from Bengaluru to Coorg.">
-        <rect class="map-ground" width="400" height="420" rx="28"/>
-        <path class="map-hills" d="M0 28 A28 28 0 0 1 28 0 H236 C 262 60, 222 110, 246 170 C 268 225, 232 280, 256 330 C 272 370, 250 400, 262 420 H28 A28 28 0 0 1 0 392 Z"/>
-        <g class="map-sun">
-          <g stroke-linecap="round"><line x1="52" y1="50" x2="43" y2="46"/><line x1="60" y1="36" x2="55" y2="27"/><line x1="76" y1="30" x2="76" y2="20"/><line x1="92" y1="36" x2="97" y2="27"/><line x1="100" y1="50" x2="109" y2="46"/></g>
-          <circle cx="76" cy="60" r="17"/>
-        </g>
-        <path class="map-route" d="M288 188 Q 244 140 190 144"/>
-        <path class="map-route" d="M288 188 Q 246 180 190 191"/>
-        <path class="map-route" d="M288 188 Q 282 300 211 350"/>
-        <path class="map-route" d="M288 188 Q 320 112 296 52"/>
-        <path class="map-arrow" d="M288 62 L296 50 L306 60"/>
-        <path class="map-route-open" id="route-coorg" d="M288 188 Q 252 250 188 252"/>
-        <g class="map-stop"><circle cx="190" cy="144" r="6"/><text x="176" y="150" text-anchor="end">Chikmagalur</text></g>
-        <g class="map-stop"><circle cx="190" cy="191" r="6"/><text x="176" y="197" text-anchor="end">Sakleshpur</text></g>
-        <g class="map-stop"><circle cx="211" cy="350" r="6"/><text x="197" y="356" text-anchor="end">Wayanad</text></g>
-        <g class="map-stop is-open"><circle cx="188" cy="252" r="8"/><text x="172" y="259" text-anchor="end">Coorg</text></g>
-        <g class="map-home"><circle cx="288" cy="188" r="7"/><text x="302" y="186">Bengaluru</text><text class="map-small" x="302" y="204">your door</text></g>
-        <text class="map-small" x="296" y="38" text-anchor="middle">Hyderabad</text>
-      </svg>
-
-      <!-- Coorg and From Hyderabad are from the live site. Chikmagalur, Sakleshpur and Wayanad were picked by Claude at the owners' instruction (2026-11-19): the owners confirm them before this goes live. Their lines describe the place only. -->
-      <ul class="trip-list">
-        <li class="is-open">
-          <a class="trip-row" href="v2-story/coorg.html">
-            <div class="trip-top"><h3>Coorg, the slow way</h3><p class="trip-status is-open">Booking now</p></div>
-            <p class="trip-line">Coffee estates, a stream for a swim and a ridge-top sunrise, all at your dog's pace.</p>
-            <p class="trip-meta">3 nights from Bengaluru</p>
-            <p class="trip-go">See the full plan <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg></p>
-          </a>
-        </li>
-        <li>
-          <div class="trip-row">
-            <div class="trip-top"><h3>Chikmagalur</h3><p class="trip-status">Coming soon</p></div>
-            <p class="trip-line">Rolling coffee hills, open grassland trails and Mullayanagiri on the horizon.</p>
-          </div>
-        </li>
-        <li>
-          <div class="trip-row">
-            <div class="trip-top"><h3>Sakleshpur</h3><p class="trip-status">Coming soon</p></div>
-            <p class="trip-line">Mist, quiet streams and cardamom estates tucked into the Western Ghats.</p>
-          </div>
-        </li>
-        <li>
-          <div class="trip-row">
-            <div class="trip-top"><h3>Wayanad</h3><p class="trip-status">Coming soon</p></div>
-            <p class="trip-line">Forest roads, tea gardens and spice-scented hills, just over the border in Kerala.</p>
-          </div>
-        </li>
-        <li>
-          <div class="trip-row">
-            <div class="trip-top"><h3>Near Hyderabad</h3><p class="trip-status">Coming soon</p></div>
-            <p class="trip-line">Ancient boulders, still lakes and forest trails, a short drive from the city. Made for families in Hyderabad.</p>
-          </div>
-        </li>
-      </ul>
-    </div>
-    <p class="more">Have somewhere else in mind? <a class="link" href="#form">Tell us where</a></p>
-
-  </div>
-</section>
-
-
-<!-- 6. WHO WE ARE, AND WHISKEY'S CHANNEL -->
-<section class="whiskey" id="whiskey" aria-labelledby="whiskey-title">
-  <svg class="band-edge band-edge-top" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 240 70, 520 6, 800 34 C 1040 58, 1260 20, 1440 46 V80 H0 Z"/></svg>
-  <div class="wrap whiskey-grid">
-    <div>
-      <!-- PHOTO SLOT: a real photo of Whiskey with the owners. Real only. -->
-      <h2 id="whiskey-title">Meet Whiskey, our chief tester.</h2>
-      <p class="lede">Our golden retriever, and the reason Trails Unseen exists.</p>
-      <p class="whiskey-why">For years we turned down trips because he couldn't come along. So we started building the ones we wanted to take with him. Every trip here is one we'd happily take him on.</p>
-      <div class="follow">
-        <p>Follow Whiskey</p>
-        <ul>
-          <li><a href="https://www.youtube.com/@tailsunseen" rel="noopener" aria-label="Whiskey on YouTube" title="Whiskey on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><path class="solid" d="M9.75 15.02l5.75-3.27-5.75-3.27z"/></svg></a></li>
-          <li><a href="https://www.instagram.com/tailsunseen/" rel="noopener" aria-label="Whiskey on Instagram" title="Whiskey on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle class="solid" cx="17.4" cy="6.6" r="1.1"/></svg></a></li>
-        </ul>
-      </div>
-    </div>
-    <!-- The thumbnail is the real one from the owners' own video, loaded from YouTube. -->
-    <a class="video" href="https://www.youtube.com/watch?v=A6CPXjQVf9A" rel="noopener" aria-label="Play “If Dogs Planned the Vacation” on YouTube">
-      <span class="video-frame">
-        <img src="https://i.ytimg.com/vi/A6CPXjQVf9A/oar2.jpg" width="480" height="360" loading="lazy" alt="The cover of the episode “If Dogs Planned the Vacation”">
-        <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>Watch his episode</span>
-      </span>
-    </a>
-  </div>
-  <svg class="band-edge band-edge-bottom" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 280 8, 600 66, 900 36 C 1120 14, 1300 48, 1440 26 V80 H0 Z"/></svg>
-</section>
-
-
-<!-- 7. WHAT FAMILIES SAY.
-     SAMPLES ONLY. No guest has travelled yet, so there are no real quotes. These three hold the layout and are
-     marked as samples on the page itself. Each is replaced by a real family's words, name and photo (with their
-     permission) after the first trips. Never remove the sample marks while the quotes are invented.
-     The pictures are crops of generated drafts, not anyone's dog. -->
-<section class="said" id="said" aria-labelledby="said-title">
-  <div class="wrap">
-    <h2 id="said-title">What families say.</h2>
-    <p class="lede"><span class="todo">Sample quotes for now. Real families' words go here after the first trips.</span></p>
-    <ul class="quotes">
-      <li><figure class="quote">
-        <p class="sample-tag">Sample quote</p>
-        <blockquote><p>We didn't make one phone call. The stay, the meals and the car were all arranged, and our dog was welcome at every stop.</p></blockquote>
-        <figcaption><img src="v2/img/said-1.jpg" width="240" height="240" loading="lazy" alt="Placeholder picture: a golden retriever on a path between coffee plants"><span class="quote-who"><b class="todo">Name</b><span class="todo">Dog's name, city</span></span></figcaption>
-      </figure></li>
-      <li><figure class="quote">
-        <p class="sample-tag">Sample quote</p>
-        <blockquote><p>She swam every morning and slept all afternoon. We haven't seen her this happy on a trip before.</p></blockquote>
-        <figcaption><img src="v2-story/img/said-2.jpg?v=2" width="240" height="240" loading="lazy" alt="Placeholder picture: a golden retriever swimming in a stream"><span class="quote-who"><b class="todo">Name</b><span class="todo">Dog's name, city</span></span></figcaption>
-      </figure></li>
-      <li><figure class="quote">
-        <p class="sample-tag">Sample quote</p>
-        <blockquote><p>Knowing there was a vet we could call at any hour let us relax for once. We'd go again tomorrow.</p></blockquote>
-        <figcaption><img src="v2-story/img/said-3.jpg?v=2" width="240" height="240" loading="lazy" alt="Placeholder picture: a golden retriever asleep on a verandah floor"><span class="quote-who"><b class="todo">Name</b><span class="todo">Dog's name, city</span></span></figcaption>
-      </figure></li>
-    </ul>
-  </div>
-</section>
-
-
-<!-- 7. THE FORM (the page's one job) -->
-<section class="enquire" id="form" aria-labelledby="form-title">
-  <svg class="band-edge band-edge-top" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44 C 220 10, 480 60, 760 30 C 1020 4, 1240 52, 1440 18 V80 H0 Z"/></svg>
-  <div class="wrap enquire-grid">
-    <div>
-      <h2 id="form-title">Plan your trip.</h2>
-      <p class="lede">We're welcoming our first families now. Here's what happens next.</p>
-      <ol class="next" aria-label="What happens next">
-        <li><b>We call you within a day.</b> A quick chat about your dog, your family and your dates.</li>
-        <li><b>You get the plan and the price.</b> Nothing to pay until you've seen both. Happy with it? We send a payment link.</li>
-        <li><b>We pick you up at your door.</b> And bring everyone home, tired and happy.</li>
-      </ol>
-    </div>
-
-    <form id="enquiry" action="mailto:hello@trailsunseen.com" method="post" enctype="text/plain" novalidate>
-      <div class="field">
-        <label for="f-name">Your name</label>
-        <input id="f-name" name="name" type="text" autocomplete="name" required>
-      </div>
-      <div class="field">
-        <label for="f-phone">Phone</label>
-        <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="f-phone-hint">
-        <p class="hint" id="f-phone-hint">We'll call you on this number.</p>
-      </div>
-      <fieldset class="field dates">
-        <legend>Travel dates</legend>
-        <div class="date-pair">
-          <div><label for="f-from">From</label><input id="f-from" name="from" type="date" required></div>
-          <div><label for="f-to">To</label><input id="f-to" name="to" type="date" required></div>
-        </div>
-        <p class="hint" id="f-dates-hint">Trips start from January 2027. Rough dates are fine; we'll fine-tune them on the call.</p>
-      </fieldset>
-      <div class="field">
-        <label for="f-dest">Destination</label>
-        <select id="f-dest" name="destination">
-          <option value="Coorg" selected>Coorg</option>
-          <option value="Chikmagalur (waitlist)">Chikmagalur (coming soon, join the waitlist)</option>
-          <option value="Sakleshpur (waitlist)">Sakleshpur (coming soon, join the waitlist)</option>
-          <option value="Wayanad (waitlist)">Wayanad (coming soon, join the waitlist)</option>
-          <option value="Hyderabad (waitlist)">Hyderabad (coming soon, join the waitlist)</option>
-        </select>
-      </div>
-      <div class="hp" aria-hidden="true">
-        <label for="f-site">Leave this empty</label>
-        <input id="f-site" name="_honey" type="text" tabindex="-1" autocomplete="off">
-      </div>
-      <button class="btn btn-primary btn-send" type="submit"><svg class="btn-paw" aria-hidden="true"><use href="#paw"/></svg>Plan my trip</button>
-      <p class="result" id="result" role="status" aria-live="polite"></p>
+  <div class="shade"></div>
+  <span class="place">Kashi, Varanasi</span><span class="place">Meenakshi Amman, Madurai</span><span class="place">Jagannath, Puri</span><span class="place">Rishikesh, on the Ganga</span><span class="place">Somnath, Gujarat</span>
+  <div class="hcopy">
+    <h1>Temple journeys, at a gentle pace.</h1>
+    <p class="sub">Small group pilgrimages from Bengaluru to India's most loved temples. You come for the darshan; we look after everything else.</p>
+    <form class="search" id="search" autocomplete="off">
+      <label><span>Journey</span><select id="s-j" aria-label="Journey"></select></label>
+      <label><span>Travel date</span><input type="date" id="s-m" aria-label="Travel date"></label>
+      <div class="tv"><span>Travellers</span><input type="hidden" id="s-p" value="2,0"><button type="button" class="tvb" data-for="s-p" aria-expanded="false">2 adults</button><div class="tvp" hidden></div></div>
+      <button class="btn b-saff dk" type="submit">Plan trip</button><a class="btn b-saff mb" id="s-wa" href="#">Plan trip</a><p class="serr" id="s-err" hidden></p>
     </form>
   </div>
 </section>
 
-</main>
-
-<!-- 8. FOOTER -->
-<footer class="foot">
-  <div class="wrap">
-    <p class="foot-line"><b>Trails Unseen.</b> Hand-planned trips from Bengaluru for families and their dogs.</p>
-    <p><a href="mailto:hello@trailsunseen.com">hello@trailsunseen.com</a></p>
-    <!-- Cancellation and Terms are left out until their pages have real terms (DECISIONS.md, open question 8). -->
-    <nav aria-label="Pages">
-      <a href="v2-story/coorg.html">Coorg trip</a>
-      <a href="safety.html">Your dog's safety</a>
-      <a href="faq.html">FAQ</a>
-      <a href="privacy.html">Privacy</a>
-    </nav>
-    <nav aria-label="Whiskey's channels">
-      <a href="https://www.youtube.com/@tailsunseen" rel="noopener">Whiskey on YouTube</a>
-      <a href="https://www.instagram.com/tailsunseen/" rel="noopener">Whiskey on Instagram</a>
-    </nav>
-    <p class="foot-small">© 2026 Trails Unseen</p>
+<!-- ============ CARE ============ -->
+<style>
+.care{background:var(--paper)}
+.prow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}.prow figure{margin:0;border-radius:20px;overflow:hidden;position:relative;aspect-ratio:4/3}.prow img{width:100%;height:100%;object-fit:cover;display:block}.prow figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 18px 14px;color:#fff;font:700 17px Mulish;background:linear-gradient(180deg,transparent,rgba(10,20,25,.7))}
+@media(max-width:760px){.prow{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory}.prow figure{scroll-snap-align:start}}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px}
+.care .card .ico{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:#fdebd6;color:var(--saff);margin-bottom:14px}
+.care .card:nth-child(3n+2) .ico{background:#dcefec;color:var(--teal)}
+.care .card:nth-child(3n) .ico{background:#fde3dc;color:var(--coral)}
+.care h3{font-size:22px;color:var(--teal2);font-weight:700}
+.care p{margin:6px 0 0;color:var(--soft)}
+@media(max-width:900px){.cgrid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.cgrid{grid-template-columns:1fr}}
+</style>
+<section class="band care" id="care"><div class="wrap">
+  <h2>Everything taken care of, so you can simply pray</h2>
+  <p class="lede">Every goparikrama journey is planned for comfort, including for parents and grandparents travelling with us.</p>
+  <div class="prow">
+    <figure><img src="img/c-group.jpg" alt="A small group of pilgrims walking up temple steps with their coordinator" loading="lazy"><figcaption>Travel in a small, friendly group</figcaption></figure>
+    <figure><img src="img/c-thali.jpg" alt="A vegetarian thali" loading="lazy"><figcaption>Pure vegetarian, every meal we serve</figcaption></figure>
+    <figure><img src="img/c-room.jpg" alt="A clean, calm hotel room" loading="lazy"><figcaption>Stays close to the temples</figcaption></figure>
   </div>
-</footer>
+  <div class="cgrid" id="cgrid"></div>
+</div></section>
 
-<script src="v2-story/story.js?v=2" defer></script>
-<script src="v2-story/site.js?v=20"></script>
+<!-- ============ JOURNEYS ============ -->
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 8px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:700 14px Mulish;color:var(--teal2);cursor:pointer;min-height:40px}
+.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.jgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:18px}
+.jc{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .2s,box-shadow .2s;text-align:left;padding:0;font:inherit;color:inherit}
+.jc:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(60,40,10,.12)}
+.jc .art{height:150px;position:relative}
+.jc .art img,.sh-top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.jc .art{height:200px;overflow:hidden}.jc .art img{transition:transform .5s}.jc:hover .art img{transform:scale(1.05)}
+.jc .nts{position:absolute;left:14px;top:12px;background:rgba(255,255,255,.92);color:var(--teal2);font:800 13px Mulish;border-radius:999px;padding:4px 12px}
+.jc .bd{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.jc h3{font-size:22px;color:var(--teal2)}.one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.jc h3 span{font:600 15px Mulish;color:var(--soft)}
+.jc .rt{font-size:14px;color:var(--soft)}
+.jc ul{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.jc li{font-size:13px;font-weight:700;background:#fff3e2;color:#a04c14;border-radius:8px;padding:3px 9px}
+.jc .go{margin-top:auto;padding-top:10px;color:var(--saff);font-weight:800}
+@media(max-width:900px){.jgrid{grid-template-columns:1fr 1fr}}@media(max-width:600px){.jgrid{grid-template-columns:1fr}}
+</style>
+<section class="band" id="journeys"><div class="wrap">
+  <h2>Choose your journey</h2>
+  <p class="lede">Nine journeys across India, each 3 to 4 nights, in small groups from Bengaluru. Pick any start date that suits you.</p>
+  <div class="chips" id="chips" role="group" aria-label="Filter by region"></div>
+  <div class="jgrid" id="jgrid"></div>
+</div></section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<style>
+.how{background:var(--teal2);color:#fff}
+.how h2{color:#fff}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:34px;counter-reset:s}
+.step{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:22px}
+.step b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--sun);color:var(--teal2);font:800 20px "Baloo 2";margin-bottom:12px}
+.step h3{font-size:21px}
+.step p{margin:6px 0 0;color:#d6e7e4}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}@media(max-width:560px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band how" id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <div class="steps">
+    <div class="step"><b>1</b><h3>Pick a journey</h3><p>Choose a circuit, your month and how many of you are travelling.</p></div>
+    <div class="step"><b>2</b><h3>We call you</h3><p>Our team calls within a day to talk through dates, rooms and any special needs.</p></div>
+    <div class="step"><b>3</b><h3>We arrange it all</h3><p>Flights, stays, vehicle, darshan and aarti bookings, meals and your coordinator.</p></div>
+    <div class="step"><b>4</b><h3>Travel together</h3><p>Join a group of up to 12 fellow pilgrims and come home with blessings.</p></div>
+  </div>
+</div></section>
+
+<!-- ============ FAQ ============ -->
+<style>
+.faq details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:4px 20px;margin-top:12px}
+.faq summary{cursor:pointer;font:700 18px "Baloo 2";color:var(--teal2);padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";color:var(--saff);font-size:24px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:0 0 16px;color:var(--soft)}
+.fwrap{max-width:860px}
+</style>
+<section class="band faq" id="faq"><div class="wrap fwrap">
+  <h2>Questions pilgrims ask</h2>
+  <div id="faqs"></div>
+</div></section>
+
+<!-- ============ FOOTER ============ -->
+<style>
+footer{background:#18302f;color:#d6e7e4;padding:44px max(5vw,18px) 110px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center}
+footer img{height:84px;background:#fff8ee;border-radius:14px;padding:6px 10px}
+footer a{color:#fff;font-weight:700}
+footer small{display:block;margin-top:6px;color:#9fb9b5}footer .pl a{display:block;font-weight:600;margin-bottom:6px}
+@media(min-width:761px){footer{padding-bottom:44px}}
+</style>
+<footer><div class="wrap">
+  <div><img src="logo.png" alt="goparikrama"><small>goparikrama.com</small></div>
+  <div>Call or WhatsApp<br><a href="https://wa.me/917975591302">+91 79755 91302</a><small>Mon–Sat, 9 AM to 8 PM</small></div>
+  <div class="pl"><a href="#privacy">Privacy policy</a><a href="#terms">Terms and cancellations</a><small>© 2026 goparikrama</small></div>
+</div></footer>
+
+<!-- ============ STICKY MOBILE BAR ============ -->
+<style>
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:25;display:none;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,248,238,.97);box-shadow:0 -4px 18px rgba(0,0,0,.1)}
+.mbar .btn{flex:1}
+.wa{background:#1f8f5a;color:#fff}
+@media(max-width:760px){.mbar{display:flex}}
+</style>
+<div class="mbar"><a class="btn b-saff" id="m-wa" href="https://wa.me/917975591302">Plan trip on WhatsApp</a></div>
+
+<!-- ============ JOURNEY SHEET ============ -->
+<style>
+.ov{position:fixed;inset:0;z-index:40;background:rgba(15,30,30,.55);display:none;align-items:flex-end;justify-content:center}
+.ov.on{display:flex}
+.sheet{background:var(--bg);width:min(1080px,100%);max-height:94svh;overflow:auto;border-radius:26px 26px 0 0;box-shadow:0 -10px 50px rgba(0,0,0,.3)}
+@media(min-width:900px){.ov{align-items:center}.sheet{border-radius:26px;max-height:90vh}}
+.sh-top{position:relative;height:190px;color:#fff;display:flex;align-items:flex-end;padding:22px 26px}
+.sh-top img{z-index:0}.sh-top::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(10,20,25,.72));z-index:0}.sh-top{height:240px}
+.sh-top div{position:relative;z-index:1}
+.sh-top h3{font-size:clamp(28px,4vw,40px);text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.sh-top p{margin:2px 0 0;font-weight:700;color:#fff3dc;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.x{position:absolute;right:16px;top:14px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font:700 22px Mulish;cursor:pointer;color:var(--teal2)}
+.sh-bd{padding:22px 26px 30px}
+.sh-bd .intro{font-size:17px;margin:0 0 14px}
+.tabs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin:6px 0 14px}
+.tab{flex:none;scroll-snap-align:start;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:8px 14px;text-align:left;cursor:pointer;font:inherit;min-height:44px}
+.tab b{display:block;font:800 13px Mulish;color:var(--saff)}.tab span{font-weight:700;color:var(--teal2);font-size:14px}
+.tab[aria-selected=true]{background:var(--teal);border-color:var(--teal)}.tab[aria-selected=true] b{color:var(--sun)}.tab[aria-selected=true] span{color:#fff}
+.days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.day{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.day h4{margin:0 0 8px;font:700 20px "Baloo 2";color:var(--teal2)}.day h4 small{display:block;font:800 12px Mulish;color:var(--saff)}
+.it{display:grid;grid-template-columns:24px 82px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px dashed #f2e5cf;font-size:15px;line-height:1.45}
+.it:first-of-type{border-top:0}
+.it svg{width:20px;height:20px;color:var(--saff);margin-top:2px}
+.it .tm{color:var(--soft);font-size:13px;font-weight:700;padding-top:2px;white-space:nowrap}
+.it b{color:var(--teal2)}
+.note{font-size:14px;color:var(--soft);margin:16px 0 0}
+.inx{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}.inx>div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 20px}.inx h5{margin:0 0 8px;font:700 18px "Baloo 2";color:var(--teal2)}.inx ul{margin:0;padding:0;list-style:none}.inx li{padding:4px 0 4px 26px;position:relative;font-size:15px}.inx li::before{content:"✓";position:absolute;left:2px;color:var(--teal);font-weight:800}.inx .no li::before{content:"–";color:var(--coral)}@media(max-width:720px){.inx{grid-template-columns:1fr}}
+.incl{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.incl span{background:#dcefec;color:var(--teal2);font-weight:700;font-size:13px;border-radius:999px;padding:5px 12px}
+.sh-cta{position:sticky;bottom:0;background:linear-gradient(180deg,rgba(255,248,238,0),var(--bg) 30%);padding:18px 26px 20px;display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:720px){.days{grid-template-columns:1fr}.days.tabbed .day{display:none}.days.tabbed .day.on{display:block}.sh-bd{padding:18px 16px 24px}.sh-top{padding:18px 16px}.it{grid-template-columns:22px 70px minmax(0,1fr)}}
+@media(min-width:721px){.tabs{display:none}}
+</style>
+<div class="ov" id="ov-j" role="dialog" aria-modal="true" aria-labelledby="sh-title"><div class="sheet" id="sheet"></div></div>
+
+<!-- ============ ENQUIRY ============ -->
+<style>
+.eq{background:var(--bg);width:min(520px,100%);border-radius:26px 26px 0 0;padding:26px 24px 28px;max-height:94svh;overflow:auto;position:relative}
+@media(min-width:900px){.eq{border-radius:26px}}
+.eq h3{font-size:30px;color:var(--teal2);padding-right:46px}
+.eq .sum{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin:14px 0 6px;font-size:15px}
+.eq .sum b{color:var(--teal2)}.chg summary{cursor:pointer;color:var(--saff);font-weight:700;font-size:14px;min-height:32px}
+.f{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.f label{font-weight:700;font-size:14px;color:var(--teal2)}
+.f input,.f select{font:16px Mulish;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;min-height:48px;color:var(--ink)}
+.f input:focus,.f select:focus{border-color:var(--saff);outline:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.err{color:#b3261e;font-size:13px;font-weight:700;min-height:18px}
+.ph{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:14px;background:#fff}.ph span{padding:0 4px 0 14px;font-weight:700;color:var(--soft)}.ph input{border:0;flex:1}
+.eq .btn{width:100%;margin-top:16px}
+.done{text-align:center}.done .tick{width:74px;height:74px;border-radius:50%;background:#dcefec;color:var(--teal);display:grid;place-items:center;margin:4px auto 12px}
+.done p{color:var(--soft)}
+.done .wa{margin-top:8px}
+.tiny{font-size:12.5px;color:var(--soft);margin-top:10px}
+</style>
+<style>.pol{background:var(--bg);width:min(760px,100%);max-height:94svh;overflow:auto;border-radius:26px 26px 0 0;padding:28px 26px 34px;position:relative}@media(min-width:900px){.pol{border-radius:26px}}.pol h3{font-size:32px;color:var(--teal2);padding-right:48px}.pol h4{font:700 19px "Baloo 2";color:var(--teal2);margin:20px 0 4px}.pol p,.pol li{color:var(--ink);font-size:15.5px}.pol .upd{color:var(--soft);font-size:13px}</style>
+<div class="ov" id="ov-p" role="dialog" aria-modal="true" aria-labelledby="pol-t"><div class="pol"><button class="x" data-close aria-label="Close">×</button><div id="pol-b"></div></div></div>
+<div class="ov" id="ov-e" role="dialog" aria-modal="true" aria-labelledby="eq-title"><div class="eq" id="eq">
+  <button class="x" data-close aria-label="Close">×</button>
+  <div id="eq-form">
+    <h3 id="eq-title">Plan my parikrama</h3>
+    <form id="ef" novalidate>
+      <div class="sum" id="e-sum"></div>
+      <details class="chg"><summary>Change trip details</summary>
+      <div class="f"><label for="e-j">Journey</label><select id="e-j"></select></div>
+      <div class="row2">
+        <div class="f"><label for="e-m">Travel date</label><input type="date" id="e-m"></div>
+        <div class="f tv"><label>Travellers</label><input type="hidden" id="e-p" value="2,0"><button type="button" class="tvb fld" data-for="e-p" aria-expanded="false">2 adults</button><div class="tvp" hidden></div></div>
+      </div></details>
+      <div class="f"><label for="e-n">Your name</label><input id="e-n" autocomplete="name" placeholder="Full name"><div class="err" id="er-n"></div></div>
+      <div class="f"><label for="e-t">Mobile number</label><div class="ph"><span>+91</span><input id="e-t" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10-digit mobile"></div><div class="err" id="er-t"></div></div>
+      <button class="btn b-saff" type="submit">Plan my trip</button>
+      <p class="tiny">We only use your number to call you about this journey.</p>
+    </form>
+  </div>
+  <div id="eq-done" class="done" hidden>
+    <div class="tick"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h3 style="padding:0">Thank you, <span id="d-n"></span></h3>
+    <p id="d-s"></p>
+    <p>Tap below to send it to us on WhatsApp, and our team will call you within a day.</p>
+    <a class="btn wa" id="d-wa" href="#">Send on WhatsApp</a>
+    <p class="tiny">Or call us on +91 79755 91302.</p>
+  </div>
+</div></div>
+
+<script>
+{
+const WA="917975591302";
+const SHEET_URL=""; // Google Apps Script web-app URL that appends each lead to the leads sheet
+const logLead=o=>{if(!SHEET_URL)return;const [a,c]=String(o.pax||'2,0').split(',');const row={time:new Date().toLocaleString('en-IN'),source:o.src,journey:o.journey,travelDate:o.date||'',adults:a,children:c,name:o.name||'',mobile:o.mobile||'',device:innerWidth<=760?'mobile':'desktop',page:location.href};
+ try{const ok=navigator.sendBeacon&&navigator.sendBeacon(SHEET_URL,new Blob([JSON.stringify(row)],{type:'text/plain'}));if(!ok)fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:JSON.stringify(row),keepalive:true}).catch(()=>{})}catch(x){}};
+const P={
+plane:'<path d="M2 16l20-6-20-6 3 6-3 6z"/><path d="M5 10h8"/>',
+car:'<path d="M3 13l2-5h14l2 5v4H3z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
+temple:'<path d="M12 2l2 4h-4z"/><path d="M8 6h8l1 4H7z"/><path d="M5 10h14v2H5z"/><path d="M6 12v9M18 12v9M10 21v-5h4v5M4 21h16"/>',
+diya:'<path d="M12 3c2 3 2 5 0 7-2-2-2-4 0-7z"/><path d="M3 13h18c-1 4-4 6-9 6s-8-2-9-6z"/>',
+boat:'<path d="M3 15h18l-3 4H6z"/><path d="M12 15V4l6 9h-6"/>',
+cup:'<path d="M4 9h12v5a5 5 0 01-5 5H9a5 5 0 01-5-5z"/><path d="M16 11h2a2 2 0 010 4h-2"/>',
+walk:'<circle cx="13" cy="4" r="2"/><path d="M10 21l2-6-3-3 1-5 4 3 3 1"/><path d="M12 15l3 6"/>',
+sun:'<circle cx="12" cy="14" r="4"/><path d="M12 4v3M4 14H2M22 14h-2M5.6 7.6l2 2M18.4 7.6l-2 2M3 20h18"/>',
+rope:'<path d="M2 5l20 4"/><path d="M10 7v4"/><rect x="6" y="11" width="8" height="7" rx="1"/>',
+users:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4 1.5 4 4"/>',
+leaf:'<path d="M5 19C5 10 11 5 20 4c-1 9-6 15-15 15z"/><path d="M5 19l8-8"/>',
+bed:'<path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 00-3-3h-7v5"/><circle cx="7" cy="11" r="2"/>',
+bridge:'<path d="M2 16h20M4 16V9M20 16V9M4 9c4 4 12 4 16 0M8 11v5M12 12v4M16 11v5"/>',
+fort:'<path d="M3 21V9h3V6h3v3h6V6h3v3h3v12z"/><path d="M10 21v-5h4v5"/>',
+book:'<path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v14"/>',
+music:'<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
+ticket:'<path d="M3 8a2 2 0 002-2h14a2 2 0 002 2v2a2 2 0 000 4v2a2 2 0 00-2 2H5a2 2 0 00-2-2v-2a2 2 0 000-4z"/><path d="M13 6v12" stroke-dasharray="2 2"/>',
+shield:'<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+wave:'<path d="M2 12c3-3 5-3 8 0s5 3 8 0 3-2 4-1"/><path d="M2 17c3-3 5-3 8 0s5 3 8 0 3-2 4-1"/>'};
+const ic=(n,c='i')=>`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${P[n]}</svg>`;
+
+const CARE=[["ticket","Darshan arranged","Sugam, Shighra and aarti passes booked for you wherever the temple offers them, so you spend less time in queues."],
+["leaf","Pure vegetarian meals","Satvik-style breakfast and dinner every day, at clean, trusted places."],
+["users","A coordinator by your side","One person travels with your group from arrival to departure, with local guides who share each temple's story."],
+["bed","Comfortable stays","Well-reviewed 3 to 4 star hotels, chosen for being close to the temples."],
+["sun","A gentle pace","Early darshans, an afternoon rest every day and no rushed days, planned with elders in mind."],
+["car","Door to door","Airport pickup, a comfortable group vehicle and every transfer, handled for you."]];
+
+const J=[
+{id:"kashi",r:"North",name:"The Divine Trilogy",pl:"Kashi · Prayagraj · Ayodhya",n:"4 nights",fly:"Fly into Varanasi, home from Ayodhya",sky:["#7a3b6b","#f08a3c"],
+ intro:"Three of India's oldest sacred cities: the ghats of Kashi, the confluence at Prayagraj and the newly built Ram Mandir in Ayodhya.",
+ hi:["Kashi Vishwanath","Ganga aarti by boat","Triveni Sangam dip","Ram Mandir"],
+ d:[["Arrive in Kashi",[["plane","Morning","Fly Bengaluru → Varanasi"],["bed","Midday","Check in, lunch and rest"],["users","3:30 PM","Meet & greet: a short history of Kashi and your welcome kit"],["temple","5:00 PM","<b>Kaal Bhairav darshan</b>: Kashi's guardian, whose blessing is sought before meeting Lord Vishwanath"],["diya","6:00 PM","<b>Dashashwamedh Ganga aarti</b> from a boat or the ghats"],["walk","Optional","Evening ghat walk and bhajan"]]],
+ ["Kashi Vishwanath & Sarnath",[["temple","6:30 AM","<b>Kashi Vishwanath</b> Sugam darshan, then Vishalakshi Devi"],["bed","Late morning","Breakfast, rest and lunch"],["book","2:00 PM","Sarnath, where the Buddha gave his first sermon"],["cup","4:30 PM","Rest and evening tea"],["temple","6:30 PM","Sankat Mochan and Tulsi Manas temples"]]],
+ ["Ganga sunrise, on to Prayagraj",[["boat","6:00 AM","Sunrise boat past Assi, Manikarnika and Dashashwamedh ghats"],["car","Morning","Drive to Prayagraj (about 3 h); lunch and rest"],["temple","3:00 PM","Bade Hanuman"],["boat","4:00 PM","<b>Triveni Sangam</b> boat ride and holy dip"],["fort","5:30 PM","Akshayavat and Patalpuri inside the fort"]]],
+ ["Ayodhya",[["temple","7:00 AM","Alopi Devi"],["car","Morning","Drive to Ayodhya (about 4 h, with a halt); lunch and rest"],["temple","4:00 PM","Hanuman Garhi and Kanak Bhawan"],["diya","6:00 PM","Saryu aarti"]]],
+ ["Ram Mandir, fly home",[["temple","6:00 AM","<b>Ram Mandir</b>: Shringar aarti or Sugam darshan"],["walk","10:00 AM","Guptar Ghat"],["plane","Afternoon","Fly Ayodhya → Bengaluru"]]]]},
+{id:"ujjain",r:"Central",name:"Mahakal & Narmada",pl:"Ujjain · Maheshwar · Omkareshwar",n:"3 nights",fly:"Fly in and out of Indore",sky:["#5b2e63","#f2a03d"],
+ intro:"Two Jyotirlingas on one journey: Mahakaleshwar in Ujjain and Omkareshwar on the Narmada, with Ahilyabai's Maheshwar in between.",
+ hi:["Mahakal Lok","Bhasma Aarti (optional)","Sandipani Ashram","Omkareshwar Jyotirlinga"],
+ d:[["Arrive in Ujjain",[["plane","Morning","Fly Bengaluru → Indore"],["car","Late morning","Drive to Ujjain (about 1.5 h); check in, meet & greet, lunch and rest"],["temple","3:30 PM","<b>Kaal Bhairav</b>: Ujjain's guardian, visited first to seek permission before meeting Mahakal"],["temple","5:00 PM","<b>Mahakal Lok</b> corridor and Shighra darshan of Mahakaleshwar"],["diya","6:30 PM","Mahakal Sandhya aarti"]]],
+ ["Ujjain's sacred circle",[["diya","3:00 AM","Optional: <b>Mahakal Bhasma Aarti</b> (passes arranged; dhoti or saree)"],["bed","Morning","Breakfast and a long rest"],["book","3:30 PM","Sandipani Ashram, where Krishna and Sudama studied"],["temple","5:00 PM","Gad Kalika and Harsiddhi temples"],["diya","7:00 PM","Shipra aarti at Ram Ghat"]]],
+ ["Maheshwar & Omkareshwar",[["car","8:00 AM","Drive to Maheshwar (about 3.5 h, with tea breaks)"],["fort","Midday","Ahilya Fort, the ghats and the Maheshwari weavers; lunch"],["car","Afternoon","Drive to Omkareshwar; check in and rest"],["diya","6:00 PM","Narmada aarti"]]],
+ ["Omkareshwar, fly home",[["temple","6:00 AM","Mamleshwar, then <b>Omkareshwar Jyotirlinga</b> darshan"],["boat","Morning","Boat ride on the Narmada"],["car","Late morning","Breakfast; drive to Indore airport"],["plane","Afternoon","Fly Indore → Bengaluru"]]]]},
+{id:"haridwar",r:"North",name:"Ganga Darshan",pl:"Haridwar · Rishikesh · Devprayag",n:"4 nights",fly:"Fly in and out of Dehradun",sky:["#3f4a7a","#f4a44a"],
+ intro:"Follow the Ganga from the plains into the hills: Har Ki Pauri, Rishikesh, Neelkanth, and Devprayag, where the river takes its name.",
+ hi:["Har Ki Pauri aarti","Neelkanth Mahadev","Riverside satsang","Devprayag Sangam"],
+ d:[["Arrive in Haridwar",[["plane","Morning","Fly Bengaluru → Dehradun"],["car","Late morning","Drive to Haridwar (about 1 h); check in, meet & greet, lunch and rest"],["diya","5:00 PM","<b>Ganga aarti at Har Ki Pauri</b>, with seats saved early"]]],
+ ["Hilltop goddesses, on to Rishikesh",[["rope","7:30 AM","Ropeways to <b>Chandi Devi</b> and <b>Mansa Devi</b>"],["car","Late morning","Drive to Rishikesh; lunch and rest"],["diya","5:00 PM","Ganga aarti at Parmarth Niketan"]]],
+ ["Neelkanth & Rishikesh",[["temple","6:30 AM","<b>Neelkanth Mahadev</b>, a scenic hill drive"],["bed","Midday","Lunch and rest"],["bridge","3:00 PM","Ram Jhula and Bajrang Setu"],["music","5:30 PM","<b>Riverside satsang</b>: kirtan, chai and stories of Rishikesh's saints by the Ganga"]]],
+ ["Devprayag",[["car","8:00 AM","Drive to Devprayag through the hills (about 3 h)"],["bed","Midday","Lunch and rest"],["temple","4:00 PM","<b>Devprayag Sangam</b>, where the Alaknanda and Bhagirathi meet to become the Ganga, and the Raghunathji Temple"]]],
+ ["Fly home",[["sun","Morning","Optional sunrise at the sangam; a slow breakfast"],["car","Afternoon","Drive to Dehradun airport"],["plane","Evening","Fly Dehradun → Bengaluru"]]]]},
+{id:"south",r:"South",name:"Dakshin Darshan",pl:"Madurai · Rameswaram · Kanyakumari",n:"4 nights",fly:"Fly into Madurai, home from Thiruvananthapuram",sky:["#6b2f55","#f39a3a"],
+ intro:"The great temples of the deep south, from Meenakshi Amman's towers to the sea at Rameswaram and the sunrise at India's southern tip.",
+ hi:["Meenakshi Amman","Ramanathaswamy & 22 theerthams","Kanyakumari sunrise","Padmanabhaswamy"],
+ d:[["Arrive in Madurai",[["plane","Morning","Fly Bengaluru → Madurai"],["bed","Midday","Breakfast, check in, meet & greet, lunch and rest"],["temple","4:00 PM","Thiruparankundram, one of Murugan's six abodes"],["temple","5:30 PM","Koodal Azhagar"],["temple","7:00 PM","<b>Meenakshi Amman</b> special darshan"]]],
+ ["Alagar Kovil & Rameswaram",[["temple","6:30 AM","Alagar Kovil"],["car","Morning","Drive to Rameswaram (about 3.5 h); lunch and rest"],["wave","3:30 PM","Dhanushkodi and the sunset at Arichal Munai"]]],
+ ["Rameswaram to Kanyakumari",[["wave","5:30 AM","Holy bath at Agni Theertham and the <b>22 theerthams</b>"],["temple","7:30 AM","<b>Ramanathaswamy</b> darshan"],["car","Late morning","Drive south, with lunch and Murugan darshan at Tiruchendur"],["bed","Evening","Arrive in Kanyakumari and rest"]]],
+ ["Kanyakumari",[["sun","6:00 AM","Sunrise where three seas meet"],["boat","8:00 AM","Ferry to Vivekananda Rock and Thiruvalluvar"],["temple","11:00 AM","Kumari Amman darshan"],["car","Afternoon","Drive to Thiruvananthapuram; rest"]]],
+ ["Padmanabhaswamy, fly home",[["temple","8:30 AM","<b>Padmanabhaswamy</b> darshan (dhoti or saree)"],["plane","Afternoon","Fly Thiruvananthapuram → Bengaluru"]]]]},
+{id:"chola",r:"South",name:"Great Temples of Tamil Nadu",pl:"Srirangam · Thanjavur · Kumbakonam",n:"4 nights",fly:"Fly in and out of Trichy",sky:["#5e3352","#ef9a42"],
+ intro:"The Chola heartland: Srirangam, the great living temples of Thanjavur and Darasuram, and the nine Navagraha temples around Kumbakonam.",
+ hi:["Srirangam","Brihadeeswarar","Navagraha temples","Gangaikonda Cholapuram"],
+ d:[["Arrive in Trichy",[["plane","Morning","Fly Bengaluru → Trichy"],["bed","Morning","Breakfast and check in"],["temple","11:30 AM","Jambukeswarar for the noon puja"],["bed","Afternoon","Lunch and rest"],["temple","4:00 PM","Rockfort Ucchi Pillayar (a long climb; the lower temple for those who prefer)"]]],
+ ["Srirangam & Thanjavur",[["temple","6:00 AM","<b>Srirangam Ranganathaswamy</b> darshan"],["car","Morning","Drive to Thanjavur"],["temple","11:00 AM","<b>Brihadeeswarar</b> with a guide"],["bed","Afternoon","Lunch and rest"],["temple","4:30 PM","Darasuram Airavatesvara, then on to Kumbakonam"]]],
+ ["Navagraha temples, east",[["temple","6:00 AM","Suryanar Koil, Kanjanur and Thirunageswaram"],["bed","Midday","Lunch and rest"],["temple","Afternoon","Thiruvenkadu, Keezhaperumpallam and Vaitheeswaran Koil"]]],
+ ["Navagraha temples, west",[["temple","6:30 AM","Alangudi, Thirunallar and Thingalur"],["bed","Midday","Lunch and a long rest"],["temple","4:00 PM","Oppiliappan Temple"]]],
+ ["Swamimalai, fly home",[["temple","6:30 AM","Swamimalai"],["fort","9:30 AM","<b>Gangaikonda Cholapuram</b>"],["car","Late morning","Drive to Trichy; lunch"],["plane","Evening","Fly Trichy → Bengaluru"]]]]},
+{id:"puri",r:"East",name:"Jagannath Dham",pl:"Puri · Konark · Bhubaneswar",n:"3 nights",fly:"Fly in and out of Bhubaneswar",sky:["#4c3a6e","#f39a3a"],
+ intro:"Lord Jagannath's own city, the Sun Temple at Konark and the temple town of Bhubaneswar, crowned by Lingaraj.",
+ hi:["Jagannath darshan","Mahaprasad","Konark Sun Temple","Lingaraj"],
+ d:[["Arrive in Puri",[["plane","Morning","Fly Bengaluru → Bhubaneswar"],["car","Late morning","Drive to Puri, stopping at Pipili's applique market and Sakhigopal"],["bed","Afternoon","Check in, lunch and rest"],["wave","5:00 PM","Evening on Puri beach"]]],
+ ["Lord Jagannath",[["temple","5:00 AM","<b>Jagannath darshan</b>, Bimala Devi and Mahaprasad"],["bed","Morning","Breakfast and rest"],["book","Afternoon","Raghurajpur artists' village and Gundicha Temple"]]],
+ ["Konark & Bhubaneswar",[["temple","7:30 AM","Ramachandi, then the <b>Konark Sun Temple</b>"],["car","Late morning","Drive to Bhubaneswar; lunch and rest"],["temple","4:00 PM","Rajarani and Mukteswar temples"]]],
+ ["Lingaraj, fly home",[["temple","5:30 AM","<b>Lingaraj</b> darshan"],["fort","9:30 AM","Dhauli Shanti Stupa, then the Udayagiri and Khandagiri caves"],["bed","Afternoon","Lunch and rest"],["plane","Evening","Fly Bhubaneswar → Bengaluru"]]]]},
+{id:"dwarka",r:"West",name:"Dwarkadhish Darshan",pl:"Dwarka · Nageshwar · Somnath",n:"3 nights",fly:"Fly into Jamnagar, home from Diu",sky:["#3c3f73","#f2a54a"],
+ intro:"Krishna's kingdom by the Arabian Sea and two Jyotirlingas: Nageshwar near Dwarka and the shore temple of Somnath.",
+ hi:["Dwarkadhish aarti","Bet Dwarka","Nageshwar Jyotirlinga","Somnath aarti"],
+ d:[["Arrive in Dwarka",[["plane","Morning","Fly Bengaluru → Jamnagar"],["car","Afternoon","Drive to Dwarka (about 3 h); check in"],["walk","6:45 PM","Gomti Ghat"],["diya","7:30 PM","<b>Sandhya aarti at Dwarkadhish</b>"]]],
+ ["Bet Dwarka & Nageshwar",[["temple","6:30 AM","Mangla darshan at Dwarkadhish"],["bridge","8:15 AM","<b>Bet Dwarka</b> across Sudarshan Setu"],["temple","11:00 AM","Gopi Talav and <b>Nageshwar Jyotirlinga</b>"],["bed","Afternoon","Lunch and rest"],["wave","4:15 PM","Bhadkeshwar Mahadev by the sea, then Dwarkadhish evening darshan"]]],
+ ["On to Somnath",[["temple","7:45 AM","Rukmini Devi Temple, then Shivrajpur beach"],["book","Midday","Porbandar: Kirti Mandir, Gandhiji's birthplace; lunch"],["car","Afternoon","Drive to Somnath; rest"],["diya","7:00 PM","<b>Somnath aarti</b> and the light and sound show"]]],
+ ["Somnath, fly home",[["temple","6:30 AM","Somnath darshan and the 7 AM aarti"],["temple","8:30 AM","Bhalka Tirth and Triveni Sangam"],["car","Late morning","Drive to Diu; lunch"],["plane","Afternoon","Fly Diu → Bengaluru"]]]]},
+{id:"braj",r:"North",name:"Braj Bhoomi",pl:"Vrindavan · Mathura · Taj Mahal",n:"3 nights",fly:"Fly in and out of Agra",sky:["#6a2f5f","#f4a63f"],
+ intro:"Krishna's Braj, from Govardhan and Barsana to Banke Bihari and Janmabhoomi, with the Taj Mahal on the way in.",
+ hi:["Taj Mahal","Banke Bihari","Govardhan & Barsana","Krishna Janmabhoomi"],
+ d:[["Arrive via Agra",[["plane","Morning","Fly Bengaluru → Agra"],["cup","Lunch","Lunch near the airport"],["fort","2:30 PM","The <b>Taj Mahal</b>"],["car","Evening","Drive to Vrindavan (about 2 h); check in"]]],
+ ["Govardhan, Barsana & Nandgaon",[["temple","7:00 AM","Govardhan by e-rickshaw and Radha Kund"],["rope","10:30 AM","Ropeway to <b>Radha Rani Temple</b>, Barsana; lunch"],["temple","2:30 PM","Nand Bhavan, Nandgaon"],["bed","Afternoon","Rest"],["diya","6:45 PM","Prem Mandir lit up at night"]]],
+ ["Vrindavan",[["temple","7:45 AM","<b>Banke Bihari</b> at opening, Radha Vallabh and Radha Raman"],["bed","Midday","Lunch and a long rest"],["diya","4:00 PM","Nidhivan, Keshi Ghat and the ISKCON aarti"]]],
+ ["Gokul & Mathura, fly home",[["temple","7:00 AM","Gokul: Nand Yashoda Bhawan and Raman Reti"],["temple","9:15 AM","<b>Krishna Janmabhoomi</b>"],["walk","11:15 AM","Dwarkadhish Temple and Vishram Ghat"],["plane","Afternoon","Drive to Agra and fly to Bengaluru"]]]]},
+{id:"trimbak",r:"West",name:"Shirdi & Jyotirlinga Yatra",pl:"Trimbakeshwar · Shirdi · Grishneshwar",n:"3 nights",fly:"Fly into Nashik, home from Chh. Sambhajinagar",sky:["#4a3466","#f0a043"],
+ intro:"Two Jyotirlingas, the Godavari's source at Trimbak, Sai Baba's Shirdi and Shani Shingnapur, in one easy loop.",
+ hi:["Trimbakeshwar","Sai Baba Samadhi","Shani Shingnapur","Grishneshwar"],
+ d:[["Arrive at Trimbak",[["plane","Afternoon","Fly Bengaluru → Nashik"],["car","Evening","Drive to Trimbak (about 1 h); check in"],["temple","5:30 PM","Kushavarta and <b>Trimbakeshwar Jyotirlinga</b>"]]],
+ ["Nashik & Shirdi",[["cup","Morning","A slow breakfast"],["walk","10:00 AM","Nashik: Ramkund, Kalaram Temple and Sita Gufa"],["bed","Midday","Lunch and rest"],["car","Afternoon","Drive to Shirdi (about 2 h); check in"]]],
+ ["Shirdi & Shani Shingnapur",[["temple","6:00 AM","<b>Sai Baba Samadhi</b> darshan, Dwarkamai, Chavadi and Gurusthan"],["car","Late morning","Drive to Shani Shingnapur"],["temple","Midday","<b>Shani darshan</b> and lunch"],["car","Afternoon","Drive to Verul and rest"]]],
+ ["Grishneshwar, fly home",[["temple","6:00 AM","<b>Grishneshwar Jyotirlinga</b>"],["temple","7:30 AM","Bhadra Maruti"],["bed","Midday","Lunch and rest"],["plane","Evening","Fly Chh. Sambhajinagar → Bengaluru"]]]]}
+];
+
+const INC=["3 to 4 star hotel stays, twin sharing","Vegetarian breakfast and dinner every day","Group vehicle with all transfers, airport to airport","Booking of darshan and aarti passes wherever the temple offers them","A coordinator with your group throughout, and local guides","Boat rides and ropeways shown in the plan"];
+const EXC=["Flights (we can book them for you)","Lunches","Darshan, aarti and puja ticket fees, donations and offerings","Camera fees, porters and palki or doli charges","Personal expenses, tips and travel insurance","Anything not listed as included"];
+const FAQ=[["Who are these journeys for?","Anyone who wants to visit these temples with a little more comfort and none of the planning, from first-time pilgrims to grandparents. Days start early but always include an afternoon rest."],
+["What is included?","Stays, breakfast and dinner, a group vehicle with all transfers, darshan and aarti bookings where the temple offers them, local guides and a coordinator who travels with you. We share the full inclusions and price when we call."],
+["Are flights included?","We plan every journey around flights from Bengaluru and can book them for you. If you are joining from another city, tell us and we will plan your arrival."],
+["Can you guarantee a VIP darshan?","No one can promise that honestly. We book the official Sugam, Shighra or aarti passes wherever the temple offers them, and plan timings to avoid the longest queues."],
+["Is it suitable for elders?","Yes. The pace is gentle, walks are short, and we flag any steps or climbs in advance with easier options. Tell us about any special needs and we will plan around them."],
+["What should we wear?","Traditional clothes for temple visits. Some temples need a dhoti or saree, and a few do not allow phones inside; your coordinator briefs you before each one."]];
+
+const months0=(()=>{const o=[["","Any month"]];const d=new Date();for(let k=1;k<=8;k++){const x=new Date(d.getFullYear(),d.getMonth()+k,1);o.push([x.toLocaleString('en-IN',{month:'long',year:'numeric'}),x.toLocaleString('en-IN',{month:'long',year:'numeric'})])}return o})();
+
+const T=j=>`${j.name} (${j.pl})`;
+const jopts=[["","Select a journey"],...J.map(j=>[j.id,T(j)])];
+const fill=(el,opts,v)=>{el.innerHTML=opts.map(([a,b])=>`<option value="${a}">${b}</option>`).join('');if(v!==undefined)el.value=v};
+const $=s=>document.querySelector(s);
+fill($('#s-j'),jopts);fill($('#e-j'),jopts);
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const tmr=new Date();tmr.setDate(tmr.getDate()+1);for(const id of ['#s-m','#e-m'])$(id).min=ymd(tmr);
+const nice=v=>{if(!v)return'any date';const [y,m,d]=v.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'})};
+const jname=id=>{const j=J.find(x=>x.id===id);return j?T(j):''};
+const paxT=v=>{const [a,c]=String(v||'2,0').split(',').map(Number);return `${a} adult${a>1?'s':''}`+(c?`, ${c} child${c>1?'ren':''}`:'')};
+const MAX=12;
+const stepHTML=(a,c)=>[['a','Adults','12 years and above',a,1],['c','Children','2 to 11 years',c,0]].map(([k,t,sub,v,min])=>`<div class="sr"><div><b>${t}</b><small>${sub}</small></div><div class="ct"><button type="button" data-k="${k}" data-d="-1" aria-label="Fewer ${t.toLowerCase()}" ${v<=min?'disabled':''}>−</button><output>${v}</output><button type="button" data-k="${k}" data-d="1" aria-label="More ${t.toLowerCase()}" ${a+c>=MAX?'disabled':''}>+</button></div></div>`).join('')+`<p class="note2">Groups have up to 12 travellers. For more, message us on WhatsApp.</p><button type="button" class="btn b-saff done2">Done</button>`;
+const setPax=(id,v)=>{const h=$('#'+id);h.value=v;const w=h.closest('.tv');w.querySelector('.tvb').textContent=paxT(v);const [a,c]=v.split(',').map(Number);w.querySelector('.tvp').innerHTML=stepHTML(a,c);h.dispatchEvent(new Event('change'))};
+setPax('s-p','2,0');setPax('e-p','2,0');
+document.addEventListener('click',e=>{
+ const b=e.target.closest('.tvb');
+ if(b){e.stopPropagation();const p=b.nextElementSibling;const open=p.hidden;document.querySelectorAll('.tvp').forEach(x=>{x.hidden=true;x.previousElementSibling.setAttribute('aria-expanded','false')});p.hidden=!open;b.setAttribute('aria-expanded',String(open));return}
+ const st=e.target.closest('.ct button');
+ if(st){e.stopPropagation();const w=st.closest('.tv'),h=w.querySelector('input[type=hidden]');let [a,c]=h.value.split(',').map(Number);if(st.dataset.k==='a')a+=+st.dataset.d;else c+=+st.dataset.d;a=Math.max(1,a);c=Math.max(0,c);if(a+c>MAX)return;setPax(h.id,`${a},${c}`);w.querySelector('.tvp').hidden=false;return}
+ if(e.target.closest('.done2')){e.target.closest('.tvp').hidden=true;return}
+ if(!e.target.closest('.tvp'))document.querySelectorAll('.tvp').forEach(x=>x.hidden=true);
+},true);
+const waText=(id,dt,p,extra)=>`Hi goparikrama, I'd like to plan a temple journey.\nJourney: ${jname(id)}\nTravel date: ${nice(dt)}\nTravellers: ${paxT(p)}${extra||''}`;
+const waHref=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+const syncS=()=>{$('#s-wa').href=waHref(waText($('#s-j').value,$('#s-m').value,$('#s-p').value));$('#m-wa').href=$('#s-wa').href};
+['#s-j','#s-m','#s-p'].forEach(i=>$(i).addEventListener('change',()=>{syncS();if(!$('#s-err').hidden)checkS()}));syncS();
+const wrapOf=el=>el.closest('label,.tv,.f');
+function checkS(show=true){const miss=[];[['#s-j','a journey'],['#s-m','a travel date'],['#s-p','travellers']].forEach(([id,t])=>{const bad=!$(id).value;wrapOf($(id)).classList.toggle('miss',bad&&show);if(bad)miss.push(t)});
+ const er=$('#s-err');if(miss.length&&show){er.textContent='Please choose '+miss.join(' and ')+' to plan your trip.';er.hidden=false}else er.hidden=true;return !miss.length}
+function goSearch(){closeAll();document.getElementById('home').scrollIntoView({behavior:'smooth'});checkS();const f=!$('#s-j').value?'#s-j':'#s-m';setTimeout(()=>{try{$(f).focus();if(f==='#s-m'&&$(f).showPicker)$(f).showPicker()}catch(x){}},500)}
+$('#s-wa').addEventListener('click',e=>{if(!checkS()){e.preventDefault();return}logLead({src:'WhatsApp (mobile search)',journey:jname($('#s-j').value),date:$('#s-m').value,pax:$('#s-p').value})});
+$('#m-wa').addEventListener('click',e=>{if(!checkS(false)){e.preventDefault();goSearch();return}logLead({src:'WhatsApp (mobile bar)',journey:jname($('#s-j').value),date:$('#s-m').value,pax:$('#s-p').value})});
+const sumE=()=>{const j=jname($('#e-j').value),d=$('#e-m').value;['#e-j','#e-m'].forEach(i=>$(i).value&&wrapOf($(i)).classList.remove('miss'));if(!j||!d)$('.chg').open=true;$('#e-sum').innerHTML=`<b>${j||'Choose a journey'}</b><br>Travel date: ${d?nice(d):'not chosen yet'} · ${paxT($('#e-p').value)}`};
+['#e-j','#e-m','#e-p'].forEach(i=>$(i).addEventListener('change',sumE));
+
+$('#cgrid').innerHTML=CARE.map(([i,t,p])=>`<div class="card"><div class="ico">${ic(i)}</div><h3>${t}</h3><p>${p}</p></div>`).join('');
+
+const art=(j,h)=>`<img src="img/c-${j.id}.jpg" alt="" loading="lazy">`;
+const artOld=(j,h)=>`<svg viewBox="0 0 400 ${h}" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="g-${j.id}${h}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${j.sky[0]}"/><stop offset=".75" stop-color="${j.sky[1]}"/><stop offset="1" stop-color="#ffd27a"/></linearGradient></defs><rect width="400" height="${h}" fill="url(#g-${j.id}${h})"/><circle cx="270" cy="${h*.62}" r="${h*.24}" fill="#ffe39a" opacity=".9"/><path d="M0 ${h*.78}h400v${h}H0z" fill="#3a1f2b"/><path d="M150 ${h*.78}V${h*.5}l20-12 0-22 20-34 20 34v22l20 12v${h*.28}z" fill="#3a1f2b"/><path d="M60 ${h*.78}v-${h*.14}h40v${h*.14}zM300 ${h*.78}v-${h*.1}h60v${h*.1}z" fill="#3a1f2b"/></svg>`;
+const regions=["All","North","Central","South","East","West"];let reg="All";
+const drawJ=()=>{$('#jgrid').innerHTML=J.filter(j=>reg==="All"||j.r===reg).map(j=>`<button class="jc" data-j="${j.id}"><div class="art">${art(j,150)}<span class="nts">${j.n}</span></div><div class="bd"><h3 class="one" title="${T(j)}">${j.name} <span>(${j.pl})</span></h3><div class="rt">${j.fly}</div><ul>${j.hi.map(h=>`<li>${h}</li>`).join('')}</ul><span class="go">Day-by-day plan →</span></div></button>`).join('')};
+$('#chips').innerHTML=regions.map(r=>`<button class="chip" aria-pressed="${r==="All"}" data-r="${r}">${r}</button>`).join('');
+drawJ();
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;reg=b.dataset.r;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));drawJ()});
+$('#faqs').innerHTML=FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+const ovJ=$('#ov-j'),ovE=$('#ov-e'),ovP=$('#ov-p');
+const POL={privacy:`<h3 id="pol-t">Privacy policy</h3><p class="upd">Last updated December 2026</p>
+<h4>What we collect</h4><p>When you plan a trip we ask for your name, mobile number, the journey you are interested in, your travel date and the number of travellers. If you message us on WhatsApp, we also see what you share there.</p>
+<h4>How we use it</h4><p>Only to contact you about your enquiry, plan and book your journey, and send you trip updates. We do not sell or rent your details to anyone.</p>
+<h4>Who we share it with</h4><p>When you book, we share the details needed with the hotels, transport providers, airlines and temple booking systems that deliver your trip, and nothing more.</p>
+<h4>How long we keep it</h4><p>We keep enquiry details for up to two years, or until you ask us to delete them.</p>
+<h4>Your choices</h4><p>To see, correct or delete your details, or to stop hearing from us, message or call +91 79755 91302.</p>`,
+terms:`<h3 id="pol-t">Terms and cancellations</h3><p class="upd">Last updated December 2026</p>
+<h4>Itineraries</h4><p>Plans and timings are indicative. Temples change darshan and aarti timings by season and festival, and we may adjust the order of visits for your comfort or safety. Darshan passes are booked through the temple's own system and depend on availability.</p>
+<h4>Bookings and payment</h4><p>Your booking is confirmed once we share a written quote with inclusions and you pay the advance it states. The balance is due before travel, by the date in your quote.</p>
+<h4>Cancellations</h4><p>The cancellation and refund terms for your journey are listed in your quote before you pay. Flight and train tickets follow the airline's or railway's own rules.</p>
+<h4>Health and safety</h4><p>Please tell us about any medical condition, mobility need or dietary requirement when you book so we can plan for it. Holy dips and boat rides are optional and only take place when it is safe.</p>
+<h4>Changes beyond our control</h4><p>Weather, temple closures, strikes and government orders can change plans. We will always offer the closest alternative we can.</p>`};
+function openP(k){if(!POL[k])return;$('#pol-b').innerHTML=POL[k];ovP.classList.add('on');lock()}
+const lock=()=>{document.body.style.overflow=document.querySelector('.ov.on')?'hidden':''};
+function openJ(id){const j=J.find(x=>x.id===id);if(!j)return;
+ $('#sheet').innerHTML=`<div class="sh-top">${art(j,190)}<button class="x" data-close aria-label="Close">×</button><div><h3 id="sh-title">${j.name}</h3><p>${j.pl} · ${j.n} · ${j.d.length} days · ${j.fly}</p></div></div>
+ <div class="sh-bd"><p class="intro">${j.intro}</p>
+ <div class="tabs" role="tablist">${j.d.map((d,i)=>`<button class="tab" role="tab" aria-selected="${i===0}" data-t="${i}"><b>Day ${i+1}</b><span>${d[0]}</span></button>`).join('')}</div>
+ <div class="days tabbed">${j.d.map((d,i)=>`<div class="day${i===0?' on':''}"><h4><small>Day ${i+1}</small>${d[0]}</h4>${d[1].map(([a,t,x])=>`<div class="it">${ic(a)}<span class="tm">${t}</span><span>${x}</span></div>`).join('')}</div>`).join('')}</div>
+ <div class="inx"><div><h5>Included</h5><ul>${INC.map(x=>`<li>${x}</li>`).join("")}</ul></div><div><h5>Not included</h5><ul class="no">${EXC.map(x=>`<li>${x}</li>`).join("")}</ul></div></div>
+ <p class="note">Group journeys from Bengaluru. Timings are indicative and follow each temple's season.</p></div>
+ <div class="sh-cta"><button class="btn b-saff dk" data-open="${j.id}">Plan trip</button><button class="btn b-saff mb" data-plan="${j.id}">Plan trip</button><a class="btn b-ghost dk" href="${waHref('Hi goparikrama, I have a question about '+T(j)+'.')}">Ask on WhatsApp</a></div>`;
+ ovJ.classList.add('on');lock();ovJ.querySelector('.x').focus();if(location.hash!=='#'+id)history.replaceState(null,'','#'+id)}
+function closeAll(){document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'));lock();if(J.some(j=>'#'+j.id===location.hash))history.replaceState(null,'','#journeys')}
+function openE(id,m,p){$('#eq-form').hidden=false;$('#eq-done').hidden=true;
+ if(id!==undefined)$('#e-j').value=id;if(m!==undefined)$('#e-m').value=m;if(p!==undefined)setPax('e-p',p);sumE();
+ try{const s=JSON.parse(localStorage.getItem('gp-draft')||'{}');if(s.n&&!$('#e-n').value)$('#e-n').value=s.n;if(s.t&&!$('#e-t').value)$('#e-t').value=s.t}catch(e){}
+ ovE.classList.add('on');lock();setTimeout(()=>$('#e-n').focus(),50)}
+
+document.addEventListener('click',e=>{
+ const c=e.target.closest('.jc');if(c){openJ(c.dataset.j);return}
+ const pl=e.target.closest('[data-plan]');if(pl){e.preventDefault();$('#s-j').value=pl.dataset.plan;syncS();if(checkS(false)){closeAll();document.getElementById('home').scrollIntoView({behavior:'smooth'});checkS()}else goSearch();return}
+ const o=e.target.closest('[data-open]');if(o){e.preventDefault();if(o.dataset.open){openE(o.dataset.open,$('#s-m').value,$('#s-p').value);return}if(!checkS(false)){goSearch();return}openE($('#s-j').value,$('#s-m').value,$('#s-p').value);return}
+ if(e.target.closest('[data-close]')||e.target.classList.contains('ov')){closeAll();if(location.hash==='#privacy'||location.hash==='#terms')history.replaceState(null,'','#home');return}
+ const t=e.target.closest('.tab');if(t){const i=+t.dataset.t;t.parentNode.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));t.closest('.sh-bd').querySelectorAll('.day').forEach((d,k)=>d.classList.toggle('on',k===i));t.scrollIntoView({inline:'nearest',block:'nearest'})}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+$('#search').addEventListener('submit',e=>{e.preventDefault();if(!checkS())return;openE($('#s-j').value,$('#s-m').value,$('#s-p').value)});
+
+$('#ef').addEventListener('submit',e=>{e.preventDefault();
+ const n=$('#e-n').value.trim(),t=$('#e-t').value.replace(/\D/g,'');let ok=true;
+ const tripOk=['#e-j','#e-m','#e-p'].every(i=>{const b=!$(i).value;wrapOf($(i)).classList.toggle('miss',b);return !b});
+ if(!tripOk){$('.chg').open=true;$('#e-sum').innerHTML='<span style="color:#b3261e;font-weight:700">Please choose a journey and travel date.</span>';ok=false}
+ $('#er-n').textContent=n.length<2?'Please enter your name.':'';if(n.length<2)ok=false;
+ $('#er-t').textContent=/^[6-9]\d{9}$/.test(t)?'':'Please enter a valid 10-digit mobile number.';if(!/^[6-9]\d{9}$/.test(t))ok=false;
+ if(!ok)return;
+ try{localStorage.setItem('gp-draft',JSON.stringify({n,t}))}catch(x){}
+ const id=$('#e-j').value,dt=$('#e-m').value,p=$('#e-p').value;
+ const msg=waText(id,dt,p,`\nName: ${n}\nMobile: +91 ${t}`);
+ logLead({src:'Website form',journey:jname(id),date:dt,pax:p,name:n,mobile:'+91 '+t});
+ $('#d-n').textContent=n.split(' ')[0];$('#d-s').textContent=`${jname(id)} · ${nice(dt)} · ${paxT(p)}`;
+ $('#d-wa').href=waHref(msg);
+ $('#eq-form').hidden=true;$('#eq-done').hidden=false});
+$('#e-t').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,10)});
+
+const top=$('#top');const sc=()=>top.classList.toggle('solid',scrollY>60);addEventListener('scroll',sc,{passive:true});sc();
+const route=()=>{const id=location.hash.slice(1);if(J.some(j=>j.id===id))openJ(id);else if(POL[id])openP(id)};addEventListener('hashchange',route);route();
+}
+</script>
 </body>
 </html>
