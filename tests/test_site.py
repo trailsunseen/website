@@ -18,6 +18,7 @@ from helpers import (active_index, assert_clean, fully_visible, no_horizontal_sc
                      overflowing_text, scroll_to)
 
 WA_NUMBER = "917975591302"
+LOGO = ".top .lg img:visible, .top .lg2:visible"   # header logo: whichever version this screen shows
 LAUNCH = dt.date(2027, 1, 5)
 BANNED = ["goparikrama", "Bengaluru", "Bangalore", "TripinGuru", "Trails Unseen", "lorem", "undefined", "NaN", "[object"]
 
@@ -70,11 +71,11 @@ def test_04_no_text_spills_out_of_buttons_or_labels(page, device):
 def test_10_hero_title_subtitle_logo_and_search_visible(page, device):
     """Title, subtitle, logo and the whole search card are visible on the first screen, with nothing overlapping."""
     assert page.inner_text(".hero h1").strip() == "Discover the glory of Bharat."
-    for sel, what in [(".hero h1", "title"), (".hero p.sub", "subtitle"), (".top .lg img", "logo"), ("#search", "search card")]:
+    for sel, what in [(".hero h1", "title"), (".hero p.sub", "subtitle"), (LOGO, "logo"), ("#search", "search card")]:
         fully_visible(page, sel, what)
     # Text width = where the words actually are; text height = the element's line boxes
     # (font glyph boxes can be taller than the lines and would give false overlaps).
-    boxes = page.evaluate("""() => ['.hero h1','.hero p.sub','.top .lg img','#search'].map(s => {const e=document.querySelector(s);let r=e.getBoundingClientRect();if(/^(H1|P)$/.test(e.tagName)){const g=document.createRange();g.selectNodeContents(e);const rs=[...g.getClientRects()];const b=e.getBoundingClientRect();r={left:Math.min(...rs.map(x=>x.left)),top:b.top,right:Math.max(...rs.map(x=>x.right)),bottom:b.bottom}}return [s,r.left,r.top,r.right,r.bottom]})""")
+    boxes = page.evaluate("""() => ['.hero h1','.hero p.sub','LOGO','#search'].map(s => {const e=s==='LOGO'?[...document.querySelectorAll('.top .lg img, .top .lg2')].find(x=>x.offsetParent&&x.getBoundingClientRect().width):document.querySelector(s);let r=e.getBoundingClientRect();if(/^(H1|P)$/.test(e.tagName)){const g=document.createRange();g.selectNodeContents(e);const rs=[...g.getClientRects()];const b=e.getBoundingClientRect();r={left:Math.min(...rs.map(x=>x.left)),top:b.top,right:Math.max(...rs.map(x=>x.right)),bottom:b.bottom}}return [s,r.left,r.top,r.right,r.bottom]})""")
     for i, a in enumerate(boxes):
         for b in boxes[i + 1:]:
             overlap = not (a[3] <= b[1] + 1 or b[3] <= a[1] + 1 or a[4] <= b[2] + 1 or b[4] <= a[2] + 1)
@@ -83,7 +84,7 @@ def test_10_hero_title_subtitle_logo_and_search_visible(page, device):
 
 @mobile_only
 def test_11_phone_logo_is_on_the_right(page, device):
-    lg = page.locator(".top .lg img").bounding_box()
+    lg = page.locator(LOGO).first.bounding_box()
     assert lg["x"] > page.viewport_size["width"] / 2, "logo should sit on the right on phones"
 
 
