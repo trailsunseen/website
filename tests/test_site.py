@@ -72,8 +72,9 @@ def test_10_hero_title_subtitle_logo_and_search_visible(page, device):
     assert page.inner_text(".hero h1").strip() == "Discover the glory of Bharat."
     for sel, what in [(".hero h1", "title"), (".hero p.sub", "subtitle"), (".top .lg img", "logo"), ("#search", "search card")]:
         fully_visible(page, sel, what)
-    # Compare where the text actually is (not the full-width text boxes).
-    boxes = page.evaluate("""() => ['.hero h1','.hero p.sub','.top .lg img','#search'].map(s => {const e=document.querySelector(s);let r=e.getBoundingClientRect();if(/^(H1|P)$/.test(e.tagName)){const g=document.createRange();g.selectNodeContents(e);const rs=[...g.getClientRects()];r={left:Math.min(...rs.map(x=>x.left)),top:Math.min(...rs.map(x=>x.top)),right:Math.max(...rs.map(x=>x.right)),bottom:Math.max(...rs.map(x=>x.bottom))}}return [s,r.left,r.top,r.right,r.bottom]})""")
+    # Text width = where the words actually are; text height = the element's line boxes
+    # (font glyph boxes can be taller than the lines and would give false overlaps).
+    boxes = page.evaluate("""() => ['.hero h1','.hero p.sub','.top .lg img','#search'].map(s => {const e=document.querySelector(s);let r=e.getBoundingClientRect();if(/^(H1|P)$/.test(e.tagName)){const g=document.createRange();g.selectNodeContents(e);const rs=[...g.getClientRects()];const b=e.getBoundingClientRect();r={left:Math.min(...rs.map(x=>x.left)),top:b.top,right:Math.max(...rs.map(x=>x.right)),bottom:b.bottom}}return [s,r.left,r.top,r.right,r.bottom]})""")
     for i, a in enumerate(boxes):
         for b in boxes[i + 1:]:
             overlap = not (a[3] <= b[1] + 1 or b[3] <= a[1] + 1 or a[4] <= b[2] + 1 or b[4] <= a[2] + 1)
