@@ -105,7 +105,7 @@ svg.i{width:22px;height:22px;flex:none}
 .miss span,.miss>label{color:#b3261e!important}.search .miss{background:#fdecea;border-radius:14px}.f.miss select,.f.miss input,.f.miss .tvb{border-color:#b3261e}
 .serr{grid-column:1/-1;color:#b3261e;font:700 13px Mulish;padding:4px 16px 2px;margin:0}
 .search .btn{min-height:58px;border-radius:16px;font-size:17px}
-@media(max-width:760px){.tvp{left:auto;right:-8px;width:min(290px,86vw)}.search{grid-template-columns:1fr 1fr;border-radius:18px}.search label:first-of-type{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--line)}.search label:nth-of-type(2){border-right:1px solid var(--line)}.search .btn{grid-column:1/-1;margin-top:6px}.hero{min-height:100svh}.hcopy{display:flex;flex-direction:column;flex:1;padding-top:24px;padding-bottom:96px}}
+@media(max-width:760px){.tvp{left:auto;right:-8px;width:min(290px,86vw)}.search{grid-template-columns:1fr 1fr;border-radius:18px}.search label:first-of-type{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--line)}.search label:nth-of-type(2){border-right:1px solid var(--line)}.search .btn{grid-column:1/-1;margin-top:6px}.hero{min-height:100svh}.hcopy{display:flex;flex-direction:column;flex:1;padding-top:24px;padding-bottom:28px}}
 </style>
 <section class="hero" id="home">
   
@@ -255,7 +255,6 @@ footer small{display:block;margin-top:6px;color:#9fb9b5}footer .pl a{display:blo
 .wa{background:#1f8f5a;color:#fff}
 @media(max-width:760px){.mbar{display:flex}}
 </style>
-<div class="mbar"><a class="btn b-saff" id="m-wa" href="https://wa.me/917975591302" target="_blank" rel="noopener">Plan trip on WhatsApp</a></div>
 
 <!-- ============ JOURNEY SHEET ============ -->
 <style>
@@ -485,14 +484,13 @@ document.addEventListener('click',e=>{
 },true);
 const waText=(id,dt,p,extra)=>`Hi goparikrama, I'd like to plan a temple journey.\nJourney: ${jname(id)}\nTravel date: ${nice(dt)}\nTravellers: ${paxT(p)}${extra||''}`;
 const waHref=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
-const syncS=()=>{$('#s-wa').href=waHref(waText($('#s-j').value,$('#s-m').value,$('#s-p').value));$('#m-wa').href=$('#s-wa').href};
+const syncS=()=>{$('#s-wa').href=waHref(waText($('#s-j').value,$('#s-m').value,$('#s-p').value))};
 ['#s-j','#s-m','#s-p'].forEach(i=>$(i).addEventListener('change',()=>{syncS();if(!$('#s-err').hidden)checkS()}));syncS();
 const wrapOf=el=>el.closest('label,.tv,.f');
 function checkS(show=true){const miss=[];[['#s-j','a journey'],['#s-m','a travel date'],['#s-p','travellers']].forEach(([id,t])=>{const bad=!$(id).value;wrapOf($(id)).classList.toggle('miss',bad&&show);if(bad)miss.push(t)});
  const er=$('#s-err');if(miss.length&&show){er.textContent='Please choose '+miss.join(' and ')+' to plan your trip.';er.hidden=false}else er.hidden=true;return !miss.length}
 function goSearch(){closeAll();document.getElementById('home').scrollIntoView({behavior:'smooth'});checkS();const f=!$('#s-j').value?'#s-j':'#s-m';setTimeout(()=>{try{$(f).focus();if(f==='#s-m'&&$(f).showPicker)$(f).showPicker()}catch(x){}},500)}
 $('#s-wa').addEventListener('click',e=>{if(!checkS()){e.preventDefault();return}logLead({src:'WhatsApp (mobile search)',journey:jname($('#s-j').value),date:$('#s-m').value,pax:$('#s-p').value})});
-$('#m-wa').addEventListener('click',e=>{if(!checkS(false)){e.preventDefault();goSearch();return}logLead({src:'WhatsApp (mobile bar)',journey:jname($('#s-j').value),date:$('#s-m').value,pax:$('#s-p').value})});
 const sumE=()=>{const j=jname($('#e-j').value),d=$('#e-m').value;['#e-j','#e-m'].forEach(i=>$(i).value&&wrapOf($(i)).classList.remove('miss'));if(!j||!d)$('.chg').open=true;$('#e-sum').innerHTML=`<b>${j||'Choose a journey'}</b><br>Travel date: ${d?nice(d):'not chosen yet'} · ${paxT($('#e-p').value)}`};
 ['#e-j','#e-m','#e-p'].forEach(i=>$(i).addEventListener('change',sumE));
 
