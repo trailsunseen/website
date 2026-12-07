@@ -536,7 +536,7 @@ function openJ(id){const j=J.find(x=>x.id===id);if(!j)return;
  <p class="note">Group journeys. Timings are indicative and follow each temple's season.</p></div>
  <div class="sh-cta"><button class="btn b-saff dk" data-open="${j.id}">Plan trip</button><button class="btn b-saff mb" data-plan="${j.id}">Plan trip</button><a class="btn b-ghost dk" target="_blank" rel="noopener" href="${waHref('Hi goparikrama, I have a question about '+T(j)+'.')}">Ask on WhatsApp</a></div>`;
  ovJ.classList.add('on');lock();ovJ.querySelector('.x').focus();if(location.hash!=='#'+id)history.replaceState(null,'','#'+id)}
-function closeAll(){document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'));lock();if(J.some(j=>'#'+j.id===location.hash))history.replaceState(null,'','#journeys')}
+function closeAll(){document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'));lock();if(J.some(j=>'#'+j.id===location.hash))history.replaceState(null,'',location.pathname+location.search)}
 function openE(id,m,p){$('#eq-form').hidden=false;$('#eq-done').hidden=true;
  if(id!==undefined)$('#e-j').value=id;if(m!==undefined)$('#e-m').value=m;if(p!==undefined)setPax('e-p',p);sumE();
  try{const s=JSON.parse(localStorage.getItem('gp-draft')||'{}');if(s.n&&!$('#e-n').value)$('#e-n').value=s.n;if(s.t&&!$('#e-t').value)$('#e-t').value=s.t}catch(e){}
@@ -546,9 +546,10 @@ document.addEventListener('click',e=>{
  const c=e.target.closest('.jc');if(c){openJ(c.dataset.j);return}
  const pl=e.target.closest('[data-plan]');if(pl){e.preventDefault();$('#s-j').value=pl.dataset.plan;syncS();if(checkS(false)){closeAll();document.getElementById('home').scrollIntoView({behavior:'smooth'});checkS()}else goSearch();return}
  const o=e.target.closest('[data-open]');if(o){e.preventDefault();if(o.dataset.open){openE(o.dataset.open,$('#s-m').value,$('#s-p').value);return}if(!checkS(false)){goSearch();return}openE($('#s-j').value,$('#s-m').value,$('#s-p').value);return}
- if(e.target.closest('[data-close]')||e.target.classList.contains('ov')){closeAll();if(location.hash==='#privacy'||location.hash==='#terms')history.replaceState(null,'','#home');return}
+ if(e.target.closest('[data-close]')||e.target.classList.contains('ov')){closeAll();if(location.hash==='#privacy'||location.hash==='#terms')history.replaceState(null,'',location.pathname+location.search);return}
  const h=e.target.closest('.dh');if(h){const day=h.parentNode,open=!day.classList.contains('on');day.parentNode.querySelectorAll('.day').forEach(d=>{const on=open&&d===day;d.classList.toggle('on',on);d.querySelector('.dh').setAttribute('aria-expanded',on)});if(open)setTimeout(()=>day.scrollIntoView({block:'nearest',behavior:'smooth'}),30)}
 });
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||a.hasAttribute('data-open'))return;const id=a.getAttribute('href').slice(1),el=id&&document.getElementById(id);if(!el||el.closest('.ov'))return;e.preventDefault();el.scrollIntoView({behavior:'smooth'});if(location.hash)history.replaceState(null,'',location.pathname+location.search)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
 $('#search').addEventListener('submit',e=>{e.preventDefault();if(!checkS())return;openE($('#s-j').value,$('#s-m').value,$('#s-p').value)});
 
