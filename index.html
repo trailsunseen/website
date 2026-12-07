@@ -40,7 +40,8 @@ svg.i{width:22px;height:22px;flex:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 input[type=date]{text-align:left;-webkit-appearance:none;appearance:none}input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
-@media(max-width:760px){.tvp{top:auto!important;bottom:calc(100% + 8px)}}</style>
+.tvp.up{top:auto!important;bottom:calc(100% + 8px)!important}.caps li:not(.on){pointer-events:none}.search select,.search .tvb{min-height:40px!important}#ef .tvp{left:auto!important;right:0!important}
+@media(max-width:760px){.top{pointer-events:none}.top a,.top button,.top img{pointer-events:auto}}</style>
 </head>
 <body>
 
@@ -481,11 +482,12 @@ const jname=id=>{const j=J.find(x=>x.id===id);return j?T(j):''};
 const paxT=v=>{const [a,c]=String(v||'2,0').split(',').map(Number);return `${a} adult${a>1?'s':''}`+(c?`, ${c} child${c>1?'ren':''}`:'')};
 const MAX=12;
 const stepHTML=(a,c)=>[['a','Adults','12 years and above',a,1],['c','Children','2 to 11 years',c,0]].map(([k,t,sub,v,min])=>`<div class="sr"><div><b>${t}</b><small>${sub}</small></div><div class="ct"><button type="button" data-k="${k}" data-d="-1" aria-label="Fewer ${t.toLowerCase()}" ${v<=min?'disabled':''}>−</button><output>${v}</output><button type="button" data-k="${k}" data-d="1" aria-label="More ${t.toLowerCase()}" ${a+c>=MAX?'disabled':''}>+</button></div></div>`).join('')+`<p class="note2">Groups have up to 12 travellers. For more, message us on WhatsApp.</p><button type="button" class="btn b-saff done2">Done</button>`;
+const placeP=p=>{p.classList.remove('up');const lim=a=>{let lo=0,hi=innerHeight;for(let e=p.parentElement;e&&e!==document.body;e=e.parentElement){const cs=getComputedStyle(e);if(/(hidden|clip|auto|scroll)/.test(cs.overflow+cs.overflowY)){const q=e.getBoundingClientRect();lo=Math.max(lo,q.top);hi=Math.min(hi,q.bottom)}}return [lo+8,hi-8]};const [lo,hi]=lim();let r=p.getBoundingClientRect();if(r.bottom<=hi)return;p.classList.add('up');r=p.getBoundingClientRect();if(r.top<lo){p.classList.remove('up');p.scrollIntoView({block:'nearest'})}};
 const setPax=(id,v)=>{const h=$('#'+id);h.value=v;const w=h.closest('.tv');w.querySelector('.tvb').textContent=paxT(v);const [a,c]=v.split(',').map(Number);w.querySelector('.tvp').innerHTML=stepHTML(a,c);h.dispatchEvent(new Event('change'))};
 setPax('s-p','2,0');setPax('e-p','2,0');
 document.addEventListener('click',e=>{
  const b=e.target.closest('.tvb');
- if(b){e.stopPropagation();const p=b.nextElementSibling;const open=p.hidden;document.querySelectorAll('.tvp').forEach(x=>{x.hidden=true;x.previousElementSibling.setAttribute('aria-expanded','false')});p.hidden=!open;b.setAttribute('aria-expanded',String(open));return}
+ if(b){e.stopPropagation();const p=b.nextElementSibling;const open=p.hidden;document.querySelectorAll('.tvp').forEach(x=>{x.hidden=true;x.previousElementSibling.setAttribute('aria-expanded','false')});p.hidden=!open;b.setAttribute('aria-expanded',String(open));if(open)placeP(p);return}
  const st=e.target.closest('.ct button');
  if(st){e.stopPropagation();const w=st.closest('.tv'),h=w.querySelector('input[type=hidden]');let [a,c]=h.value.split(',').map(Number);if(st.dataset.k==='a')a+=+st.dataset.d;else c+=+st.dataset.d;a=Math.max(1,a);c=Math.max(0,c);if(a+c>MAX)return;setPax(h.id,`${a},${c}`);w.querySelector('.tvp').hidden=false;return}
  if(e.target.closest('.done2')){e.target.closest('.tvp').hidden=true;return}
