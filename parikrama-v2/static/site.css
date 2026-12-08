@@ -84,14 +84,25 @@ li { margin-bottom: 0.45rem; }
 .actions { display: flex; flex-wrap: wrap; gap: 1rem; margin: 2.5rem 0 1.5rem; }
 
 /* Hero */
-.hero { padding: 0 0 1rem; }
-.hero-text { padding-top: 4.5rem; }
-.hero h1 { max-width: 18ch; }
+/* Home banner: pictures fill the block, text sits on top of them. */
+.hero { position: relative; display: flex; align-items: flex-end; min-height: clamp(30rem, 80vh, 46rem); overflow: hidden; color: #fff; background: linear-gradient(160deg, var(--stone), var(--stone-deep)); }
+.hero-media { position: absolute; inset: 0; }
+.hero-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.25) 55%, rgba(0, 0, 0, 0.15)); }
+.hero-slide { position: absolute; inset: 0; opacity: 0; }
+.hero-slide:first-child { opacity: 1; }
+.hero-slide picture { display: block; height: 100%; }
+.hero-caption { position: absolute; top: 1.25rem; right: var(--gutter); z-index: 1; margin: 0; font-size: 0.8rem; color: rgba(255, 255, 255, 0.9); text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5); }
+.hero-text { position: relative; z-index: 1; width: 100%; padding-top: 6rem; padding-bottom: 4rem; }
+.hero h1 { max-width: 18ch; color: #fff; }
+.hero .lede, .hero .note, .hero .photo-note { color: rgba(255, 255, 255, 0.92); }
+.hero .note { font-size: 0.85rem; margin-bottom: 0; }
+.hero .btn-ghost { color: #fff; border-color: #fff; }
+.hero a:focus-visible { outline-color: #fff; }
 .page-head { padding-top: 3rem; }
 
 /* Photos. An empty slot is a sandstone block until a picture is added. */
 .photo { display: block; width: 100%; object-fit: cover; background: linear-gradient(160deg, var(--stone), var(--stone-deep)); }
-.photo-hero { aspect-ratio: 3 / 1; max-height: 26rem; }
+.photo-hero { height: 100%; }
 .photo-banner { aspect-ratio: 5 / 2; border-radius: 0.35rem; margin-bottom: 2.5rem; }
 .photo-card { aspect-ratio: 3 / 2; width: auto; margin: -1.75rem -1.75rem 1.5rem; }
 .photo-note { color: var(--muted); font-size: 0.92rem; }
@@ -167,13 +178,13 @@ td:first-child { font-weight: 700; white-space: nowrap; }
 
 @media (max-width: 720px) {
   :root { --space: 3.5rem; --gutter: 1.25rem; }
-  .hero-text { padding-top: 2.5rem; }
+  .hero { min-height: 34rem; }
+  .hero-text { padding-top: 5rem; padding-bottom: 2.5rem; }
   .two-col, .two-col.even { grid-template-columns: 1fr; }
   .regions { grid-template-columns: 1fr; gap: 0.1rem; }
   .regions dd { margin-bottom: 0.9rem; }
   .days dl { grid-template-columns: 1fr; gap: 0; }
   .days dd { margin-bottom: 0.6rem; }
-  .photo-hero { aspect-ratio: 16 / 9; max-height: none; }
   .photo-banner { aspect-ratio: 16 / 9; }
   .wa-bar { left: 0; right: 0; bottom: 0; padding: 0.6rem var(--gutter); background: var(--bg); box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.08); }
   .wa-bar .btn { display: block; text-align: center; box-shadow: none; }

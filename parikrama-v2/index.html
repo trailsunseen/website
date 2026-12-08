@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://trailsunseen.com/parikrama-v2/">
 <link rel="canonical" href="https://trailsunseen.com/parikrama-v2/">
 <link rel="icon" href="static/favicon.png" type="image/png">
-<link rel="stylesheet" href="static/site.css?v=e49cf5d7">
+<link rel="stylesheet" href="static/site.css?v=f2ff310e">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -27,8 +27,51 @@
   </div>
 </header>
 <main id="main">
+<style>
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes hero-fade {
+    0% { opacity: 0; }
+    4.000% { opacity: 1; }
+    20.000% { opacity: 1; }
+    24.000% { opacity: 0; }
+    100% { opacity: 0; }
+  }
+  .hero-slide { animation: hero-fade 30s linear infinite; }
+  .hero-slide:nth-child(1) { animation-delay: -1.2s; }
+  .hero-slide:nth-child(2) { animation-delay: 4.8s; }
+  .hero-slide:nth-child(3) { animation-delay: 10.8s; }
+  .hero-slide:nth-child(4) { animation-delay: 16.8s; }
+  .hero-slide:nth-child(5) { animation-delay: 22.8s; }
+}
+</style>
 <section class="hero">
-<img class="photo photo-hero" src="static/photos/home.jpg" alt="Boats and temple spires along river ghats at sunrise">
+  <div class="hero-media">
+    <div class="hero-slide">
+      <picture>
+<source media="(max-width: 720px)" srcset="static/photos/home-kashi-phone.jpg">        <img class="photo photo-hero" src="static/photos/home-kashi.jpg" alt="Boats and temple spires along river ghats at sunrise">
+      </picture>
+<p class="hero-caption">Kashi, Varanasi</p>    </div>
+    <div class="hero-slide">
+      <picture>
+<source media="(max-width: 720px)" srcset="static/photos/home-madurai-phone.jpg">        <img class="photo photo-hero" src="static/photos/home-madurai.jpg" alt="" loading="lazy">
+      </picture>
+<p class="hero-caption">Meenakshi Amman, Madurai</p>    </div>
+    <div class="hero-slide">
+      <picture>
+<source media="(max-width: 720px)" srcset="static/photos/home-puri-phone.jpg">        <img class="photo photo-hero" src="static/photos/home-puri.jpg" alt="" loading="lazy">
+      </picture>
+<p class="hero-caption">Jagannath, Puri</p>    </div>
+    <div class="hero-slide">
+      <picture>
+<source media="(max-width: 720px)" srcset="static/photos/home-rishikesh-phone.jpg">        <img class="photo photo-hero" src="static/photos/home-rishikesh.jpg" alt="" loading="lazy">
+      </picture>
+<p class="hero-caption">Rishikesh, on the Ganga</p>    </div>
+    <div class="hero-slide">
+      <picture>
+<source media="(max-width: 720px)" srcset="static/photos/home-somnath-phone.jpg">        <img class="photo photo-hero" src="static/photos/home-somnath.jpg" alt="" loading="lazy">
+      </picture>
+<p class="hero-caption">Somnath, Gujarat</p>    </div>
+  </div>
   <div class="wrap hero-text">
     <h1>Discover the glory of Bharat.</h1>
     <p class="lede">Thoughtfully planned itineraries through India&#39;s temples, culture and stories.</p>
@@ -36,7 +79,7 @@
       <a class="btn" href="circuits/index.html">See the circuits</a>
       <a class="btn btn-ghost" href="https://wa.me/917975591302?text=Hi%20Parikrama%2C%20I%27d%20like%20to%20know%20more%20about%20your%20temple%20circuits." rel="noopener">Chat on WhatsApp</a>
     </p>
-    <p class="note">Parikrama&#39;s first departures are in 2027. <span class="photo-note">Picture above: Illustration, not a photograph of the place.</span></p>
+    <p class="note">Parikrama&#39;s first departures are in 2027. <span class="photo-note">Illustration, not a photograph of the place.</span></p>
   </div>
 </section>
 
