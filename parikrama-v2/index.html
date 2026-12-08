@@ -11,143 +11,230 @@
 <meta property="og:url" content="https://trailsunseen.com/parikrama-v2/">
 <link rel="canonical" href="https://trailsunseen.com/parikrama-v2/">
 <link rel="icon" href="static/favicon.png" type="image/png">
-<link rel="stylesheet" href="static/site.css?v=dbbe8b8e">
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="wrap header-row">
-    <a class="wordmark" href="index.html"><img class="logo" src="static/emblem.png" alt="" width="47" height="40"><span class="wordmark-prefix">go</span>Parikrama</a>
-    <nav aria-label="Main">
-      <a href="circuits/index.html">Circuits</a>
-      <a href="how-we-travel/index.html">How we travel</a>
-      <a href="when-to-go/index.html">When to go</a>
-      <a href="questions/index.html">Questions</a>
-    </nav>
-  </div>
-</header>
-<main id="main">
+<link rel="stylesheet" href="static/site.css?v=4e4a5fe3">
+<script src="static/home.js?v=060fb927"></script>
 <style>
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes hero-fade {
+  @keyframes film {
     0% { opacity: 0; }
     4.000% { opacity: 1; }
     20.000% { opacity: 1; }
     24.000% { opacity: 0; }
     100% { opacity: 0; }
   }
-  .hero-slide { animation: hero-fade 30s linear infinite; }
-  .hero-slide:nth-child(1) { animation-delay: -1.2s; }
-  .hero-slide:nth-child(2) { animation-delay: 4.8s; }
-  .hero-slide:nth-child(3) { animation-delay: 10.8s; }
-  .hero-slide:nth-child(4) { animation-delay: 16.8s; }
-  .hero-slide:nth-child(5) { animation-delay: 22.8s; }
+  @keyframes filmzoom {
+    0% { transform: scale(1.02); }
+    24.000% { transform: scale(1.1); }
+    100% { transform: scale(1.1); }
+  }
+  .film .slide { opacity: 0; animation: film 30s infinite, filmzoom 30s linear infinite; }
+  .hero .place { opacity: 0; animation: film 30s infinite; }
+  .film .slide:nth-child(1), .hero .place:nth-of-type(1) { animation-delay: -1.2s; }
+  .film .slide:nth-child(2), .hero .place:nth-of-type(2) { animation-delay: 4.8s; }
+  .film .slide:nth-child(3), .hero .place:nth-of-type(3) { animation-delay: 10.8s; }
+  .film .slide:nth-child(4), .hero .place:nth-of-type(4) { animation-delay: 16.8s; }
+  .film .slide:nth-child(5), .hero .place:nth-of-type(5) { animation-delay: 22.8s; }
 }
 </style>
-<section class="hero">
-  <div class="hero-media">
-    <div class="hero-slide">
-      <picture>
-<source media="(max-width: 720px)" srcset="static/photos/home-kashi-phone.jpg">        <img class="photo photo-hero" src="static/photos/home-kashi.jpg" alt="Boats and temple spires along river ghats at sunrise">
-      </picture>
-<p class="hero-caption">Kashi, Varanasi</p>    </div>
-    <div class="hero-slide">
-      <picture>
-<source media="(max-width: 720px)" srcset="static/photos/home-madurai-phone.jpg">        <img class="photo photo-hero" src="static/photos/home-madurai.jpg" alt="" loading="lazy">
-      </picture>
-<p class="hero-caption">Meenakshi Amman, Madurai</p>    </div>
-    <div class="hero-slide">
-      <picture>
-<source media="(max-width: 720px)" srcset="static/photos/home-puri-phone.jpg">        <img class="photo photo-hero" src="static/photos/home-puri.jpg" alt="" loading="lazy">
-      </picture>
-<p class="hero-caption">Jagannath, Puri</p>    </div>
-    <div class="hero-slide">
-      <picture>
-<source media="(max-width: 720px)" srcset="static/photos/home-rishikesh-phone.jpg">        <img class="photo photo-hero" src="static/photos/home-rishikesh.jpg" alt="" loading="lazy">
-      </picture>
-<p class="hero-caption">Rishikesh, on the Ganga</p>    </div>
-    <div class="hero-slide">
-      <picture>
-<source media="(max-width: 720px)" srcset="static/photos/home-somnath-phone.jpg">        <img class="photo photo-hero" src="static/photos/home-somnath.jpg" alt="" loading="lazy">
-      </picture>
-<p class="hero-caption">Somnath, Gujarat</p>    </div>
+</head>
+<body class="home">
+<a class="skip" href="#main">Skip to content</a>
+<div class="stage">
+  <div class="shot first film">
+    <picture class="slide">
+<source media="(max-width: 760px)" srcset="static/photos/home-kashi-phone.jpg">      <img class="photo photo-hero" src="static/photos/home-kashi.jpg" alt="Boats and temple spires along river ghats at sunrise" width="1600" height="900">
+    </picture>
+    <picture class="slide">
+<source media="(max-width: 760px)" srcset="static/photos/home-madurai-phone.jpg">      <img class="photo photo-hero" src="static/photos/home-madurai.jpg" alt="" width="1600" height="900" loading="lazy">
+    </picture>
+    <picture class="slide">
+<source media="(max-width: 760px)" srcset="static/photos/home-puri-phone.jpg">      <img class="photo photo-hero" src="static/photos/home-puri.jpg" alt="" width="1600" height="900" loading="lazy">
+    </picture>
+    <picture class="slide">
+<source media="(max-width: 760px)" srcset="static/photos/home-rishikesh-phone.jpg">      <img class="photo photo-hero" src="static/photos/home-rishikesh.jpg" alt="" width="1600" height="900" loading="lazy">
+    </picture>
+    <picture class="slide">
+<source media="(max-width: 760px)" srcset="static/photos/home-somnath-phone.jpg">      <img class="photo photo-hero" src="static/photos/home-somnath.jpg" alt="" width="1600" height="900" loading="lazy">
+    </picture>
   </div>
-  <div class="wrap hero-text">
-    <h1>Discover the glory of Bharat.</h1>
-    <p class="lede">Thoughtfully planned itineraries that bring India&#39;s sacred cities to life.</p>
-    <p class="actions">
-      <a class="btn" href="circuits/index.html">See the circuits</a>
-      <a class="btn btn-ghost" href="https://wa.me/917975591302?text=Hi%20Parikrama%2C%20I%27d%20like%20to%20know%20more%20about%20your%20temple%20circuits." rel="noopener">Chat on WhatsApp</a>
-    </p>
-    <p class="note">Parikrama&#39;s first departures are in 2027. <span class="photo-note">Illustration, not a photograph of the place.</span></p>
+  <div class="shot s1"><img src="static/photos/home-puri.jpg" alt="" loading="lazy"></div>
+  <div class="shot s2"><img src="static/photos/madurai.jpg" alt="" loading="lazy"></div>
+  <div class="shot s3"><img src="static/photos/home-madurai.jpg" alt="" loading="lazy"></div>
+  <div class="shot s4"><img src="static/photos/kashi.jpg" alt="" loading="lazy"></div>
+  <div class="wash" id="wash"></div>
+  <div class="flame" id="flame"></div>
+  <div class="grain"></div>
+</div>
+<canvas id="dust" aria-hidden="true"></canvas>
+<header class="site-header" id="head">
+  <a class="wordmark" href="index.html"><img class="logo" src="static/emblem.png" alt="" width="47" height="40"><span class="wordmark-prefix">go</span>Parikrama</a>
+  <nav aria-label="Main">
+    <a href="circuits/index.html">Circuits</a>
+    <a href="how-we-travel/index.html">How we travel</a>
+    <a href="when-to-go/index.html">When to go</a>
+    <a href="questions/index.html">Questions</a>
+  </nav>
+  <a class="btn head-btn" href="https://wa.me/917975591302?text=Hi%20Parikrama%2C%20I%27d%20like%20to%20know%20more%20about%20your%20temple%20circuits." rel="noopener">Plan my trip</a>
+</header>
+<main id="main">
+<section class="scene hero light">
+  <div class="wrap">
+    <div class="hero-text">
+      <h1>Discover the glory of Bharat.</h1>
+      <p class="lede">Thoughtfully planned itineraries that bring India&#39;s sacred cities to life.</p>
+    </div>
+    <form class="plan" id="plan" action="https://wa.me/917975591302" method="get" autocomplete="off"
+          data-number="917975591302" data-message="Hi Parikrama, I&#39;d like to know more about the {circuit} circuit. Month: {month}. Travellers: {travellers}." data-no-month="not decided yet">
+      <label><span>Circuit</span><select id="pl-c">
+<option value="Ujjain – Omkareshwar – Maheshwar">Ujjain – Omkareshwar</option><option value="Braj: Vrindavan, Mathura and Govardhan">Braj</option><option value="Haridwar – Rishikesh – Devprayag">Haridwar – Rishikesh</option><option value="Kashi – Prayagraj – Ayodhya">Kashi – Ayodhya</option><option value="Trimbakeshwar – Nashik – Shirdi – Grishneshwar">Trimbakeshwar – Shirdi</option><option value="Puri – Konark – Bhubaneswar">Puri – Konark</option><option value="Dwarka – Bet Dwarka – Nageshwar – Somnath">Dwarka – Somnath</option><option value="Chola temples: Srirangam, Thanjavur, Kumbakonam">Chola temples</option><option value="Madurai – Rameswaram – Kanyakumari – Thiruvananthapuram">Madurai – Rameswaram</option>      </select></label>
+      <label><span>Month you have in mind</span><select id="pl-m">
+        <option value="">Not sure yet</option>
+<option>January 2027</option><option>February 2027</option><option>March 2027</option><option>April 2027</option><option>May 2027</option><option>June 2027</option><option>July 2027</option><option>August 2027</option><option>September 2027</option><option>October 2027</option><option>November 2027</option><option>December 2027</option>      </select></label>
+      <label><span>Travellers</span><select id="pl-n">
+<option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option>      </select></label>
+      <button class="btn" type="submit">Plan my trip</button>
+    </form>
+    <p class="note">Parikrama&#39;s first departures are in 2027.</p>
   </div>
-</section>
+<p class="place">Kashi, Varanasi</p><p class="place">Meenakshi Amman, Madurai</p><p class="place">Jagannath, Puri</p><p class="place">Rishikesh, on the Ganga</p><p class="place">Somnath, Gujarat</p></section>
 
-<section class="wrap section">
-  <h2>Our first circuits</h2>
-  <p class="section-intro">Groups of 12, with a Parikrama coordinator. Prices are per person. Twin sharing, land only. Flights and trains are not included.</p>
-  <div class="cards">
-<a class="card" href="circuits/ujjain-omkareshwar-maheshwar/index.html">
+<section class="scene dark" id="circuits">
+  <div class="open"><div class="wrap">
+    <div class="section-head">
+      <h2>Our first circuits</h2>
+      <p>Groups of 12, with a Parikrama coordinator. Prices are per person. Twin sharing, land only. Flights and trains are not included.</p>
+    </div>
+  </div></div>
+  <div class="body">
+    <div class="decos" aria-hidden="true"><svg class="deco bloom" id="bloom1" viewBox="-300 -300 600 600"></svg><svg class="deco bloom b" id="bloom2" viewBox="-300 -300 600 600"></svg></div>
+    <div class="wrap">
+      <div class="cards">
+<article class="card rise">
 <img class="photo photo-card" src="static/photos/ujjain.jpg" alt="A seated statue and a Nandi beside a lamp-lit walkway at dusk" loading="lazy">
-  <h3>Ujjain – Omkareshwar – Maheshwar</h3>
-  <p class="card-meta">3 nights · October to March</p>
-  <p>Two Jyotirlingas, Mahakaleshwar and Omkareshwar, with the fort and ghats of Maheshwar on the way.</p>
-  <p class="card-route">Ujjain → Maheshwar → Omkareshwar</p>
-  <p class="card-price">from <strong>₹20,599</strong> per person in a group of 12</p>
-</a><a class="card" href="circuits/braj/index.html">
+  <div class="txt">
+    <h3><a href="circuits/ujjain-omkareshwar-maheshwar/index.html">Ujjain – Omkareshwar</a></h3>
+    <p class="meta">3 nights · from ₹20,599</p>
+<p class="sum">Two Jyotirlingas, Mahakaleshwar and Omkareshwar, with the fort and ghats of Maheshwar on the way.</p>  </div>
+</article><article class="card rise">
 <img class="photo photo-card" src="static/photos/braj.jpg" alt="A white marble temple lit in colour at dusk" loading="lazy">
-  <h3>Braj: Vrindavan, Mathura and Govardhan</h3>
-  <p class="card-meta">4 nights · October to March</p>
-  <p>Four nights in Vrindavan for Krishna&#39;s Braj: Banke Bihari, Govardhan, Barsana, Nandgaon, Gokul and Mathura, with the Taj Mahal on arrival day.</p>
-  <p class="card-route">Agra → Vrindavan</p>
-  <p class="card-price">from <strong>₹23,899</strong> per person in a group of 12</p>
-</a><a class="card" href="circuits/haridwar-rishikesh-devprayag/index.html">
+  <div class="txt">
+    <h3><a href="circuits/braj/index.html">Braj</a></h3>
+    <p class="meta">4 nights · from ₹23,899</p>
+<p class="sum">Four nights in Vrindavan for Krishna&#39;s Braj: Banke Bihari, Govardhan, Barsana, Nandgaon, Gokul and Mathura, with the Taj Mahal on arrival day.</p>  </div>
+</article><article class="card rise">
 <img class="photo photo-card" src="static/photos/haridwar.jpg" alt="A clock tower and bathing ghats on the Ganga, with hills behind" loading="lazy">
-  <h3>Haridwar – Rishikesh – Devprayag</h3>
-  <p class="card-meta">4 nights · October, November, February and March</p>
-  <p>The Ganga from Har Ki Pauri to Devprayag, the confluence where the river takes its name.</p>
-  <p class="card-route">Haridwar → Rishikesh → Devprayag</p>
-  <p class="card-price">from <strong>₹27,199</strong> per person in a group of 12</p>
-</a><a class="card" href="circuits/kashi-prayagraj-ayodhya/index.html">
+  <div class="txt">
+    <h3><a href="circuits/haridwar-rishikesh-devprayag/index.html">Haridwar – Rishikesh</a></h3>
+    <p class="meta">4 nights · from ₹27,199</p>
+<p class="sum">The Ganga from Har Ki Pauri to Devprayag, the confluence where the river takes its name.</p>  </div>
+</article><article class="card rise">
 <img class="photo photo-card" src="static/photos/kashi.jpg" alt="Priests holding lamps at the evening aarti on a river ghat" loading="lazy">
-  <h3>Kashi – Prayagraj – Ayodhya</h3>
-  <p class="card-meta">4 nights · October to March</p>
-  <p>Kashi Vishwanath, the Triveni Sangam and the Ram Mandir, in four nights with a night in each river town.</p>
-  <p class="card-route">Varanasi → Prayagraj → Ayodhya</p>
-  <p class="card-price">from <strong>₹23,899</strong> per person in a group of 12</p>
-</a>  </div>
-<p class="more"><a href="circuits/index.html">5 more circuits open later in 2027 →</a></p></section>
-
-<section class="band">
-  <div class="wrap section">
-    <h2>What we promise on every circuit</h2>
-    <ol class="promises">
-      <li><h3>Tickets in your own name, at the official price</h3><p>We help you book darshan and aarti tickets on your own ID, with no markup.</p></li>
-      <li><h3>One price, with the extras inside it</h3><p>Hotel, vehicle, listed tickets, boats and guides are in the price you see.</p></li>
-      <li><h3>Your hotel named before you pay</h3><p>You know where you are staying, and how far it is from the temple.</p></li>
-      <li><h3>Someone to hold your phone</h3><p>Many temples ban phones. We keep them safe and give you a meeting-point card.</p></li>
-      <li><h3>Days with room to breathe</h3><p>Fewer stops, a rest in the middle of the day, and long drives broken up.</p></li>
-      <li><h3>Dates chosen around the crowds</h3><p>We skip the days when a temple is at its fullest, and send the rules before you leave.</p></li>
-      <li><h3>A checklist for each temple, and vegetarian meals</h3><p>What to wear, what to leave behind, and vegetarian food throughout.</p></li>
-    </ol>
-    <p class="more"><a href="how-we-travel/index.html">How we travel, in full →</a></p>
+  <div class="txt">
+    <h3><a href="circuits/kashi-prayagraj-ayodhya/index.html">Kashi – Ayodhya</a></h3>
+    <p class="meta">4 nights · from ₹23,899</p>
+<p class="sum">Kashi Vishwanath, the Triveni Sangam and the Ram Mandir, in four nights with a night in each river town.</p>  </div>
+</article>      </div>
+      <h3 class="sub">Five more open later in 2027</h3>
+      <div class="cards five">
+<article class="card rise small">
+<img class="photo photo-card" src="static/photos/trimbakeshwar.jpg" alt="A dark stone temple below green hills" loading="lazy">
+  <div class="txt">
+    <h3><a href="circuits/trimbakeshwar-shirdi-grishneshwar/index.html">Trimbakeshwar – Shirdi</a></h3>
+    <p class="meta">3 nights · from ₹18,499</p>
+  </div>
+</article><article class="card rise small">
+<img class="photo photo-card" src="static/photos/puri.jpg" alt="Temple towers among palm trees under an evening sky" loading="lazy">
+  <div class="txt">
+    <h3><a href="circuits/puri-konark-bhubaneswar/index.html">Puri – Konark</a></h3>
+    <p class="meta">3 nights · from ₹33,099</p>
+  </div>
+</article><article class="card rise small">
+<img class="photo photo-card" src="static/photos/dwarka.jpg" alt="A tall temple above waterfront steps at sunset" loading="lazy">
+  <div class="txt">
+    <h3><a href="circuits/dwarka-somnath/index.html">Dwarka – Somnath</a></h3>
+    <p class="meta">3 nights · from ₹13,999</p>
+  </div>
+</article><article class="card rise small">
+<img class="photo photo-card" src="static/photos/chola.jpg" alt="A tall carved stone temple tower in evening light" loading="lazy">
+  <div class="txt">
+    <h3><a href="circuits/chola-temples/index.html">Chola temples</a></h3>
+    <p class="meta">4 nights · from ₹15,999</p>
+  </div>
+</article><article class="card rise small">
+<img class="photo photo-card" src="static/photos/madurai.jpg" alt="A long temple corridor of carved pillars" loading="lazy">
+  <div class="txt">
+    <h3><a href="circuits/madurai-rameswaram-kanyakumari/index.html">Madurai – Rameswaram</a></h3>
+    <p class="meta">4 nights · from ₹30,699</p>
+  </div>
+</article>      </div>
+    </div>
   </div>
 </section>
 
-<section class="wrap section">
-  <h2>How a trip comes together</h2>
-  <ol class="steps">
-    <li><h3>Choose a circuit and message us</h3><p>Tell us the circuit, the month you have in mind and how many of you are travelling.</p></li>
-    <li><h3>We confirm dates, price and hotels</h3><p>You get the departure date, the price for those dates and the name of each hotel.</p></li>
-    <li><h3>We help you book darshan and aarti</h3><p>Tickets go on your own ID at the official rate, as soon as each booking window opens.</p></li>
-    <li><h3>A coordinator travels with the group</h3><p>From the first pickup to the last drop, one person from Parikrama is with you.</p></li>
-  </ol>
+<section class="scene dark" id="promises">
+  <div class="open"><div class="wrap">
+    <div class="section-head">
+      <h2>What we promise on every circuit</h2>
+      <p>Seven things, drawn from what goes wrong most often on temple trips: tickets that are hard to get, prices that grow, and days that are too full.</p>
+    </div>
+  </div></div>
+  <div class="body">
+    <div class="decos" aria-hidden="true">
+      <svg class="deco tika" id="tika" viewBox="-120 -120 240 240">
+        <defs>
+          <radialGradient id="paste"><stop offset="0" stop-color="#dba856" stop-opacity="0.26"/><stop offset="0.72" stop-color="#d6a04c" stop-opacity="0.2"/><stop offset="1" stop-color="#cf9844" stop-opacity="0.08"/></radialGradient>
+          <filter id="press" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="10"/></filter>
+          <filter id="dab" x="-40%" y="-40%" width="180%" height="180%"><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter>
+        </defs>
+        <g filter="url(#press)"><circle r="100" fill="url(#paste)"/><path class="swirl" id="swirl" pathLength="1" d=""/></g>
+        <circle class="kum" id="kum" r="9" filter="url(#dab)"/>
+      </svg>
+    </div>
+    <div class="wrap">
+      <ol class="promises">
+        <li class="rise"><h3>Tickets in your own name, at the official price</h3><p>We help you book darshan and aarti tickets on your own ID, with no markup.</p></li>
+        <li class="rise"><h3>One price, with the extras inside it</h3><p>Hotel, vehicle, listed tickets, boats and guides are in the price you see.</p></li>
+        <li class="rise"><h3>Your hotel named before you pay</h3><p>You know where you are staying, and how far it is from the temple.</p></li>
+        <li class="rise"><h3>Someone to hold your phone</h3><p>Many temples ban phones. We keep them safe and give you a meeting-point card.</p></li>
+        <li class="rise"><h3>Days with room to breathe</h3><p>Fewer stops, a rest in the middle of the day, and long drives broken up.</p></li>
+        <li class="rise"><h3>Dates chosen around the crowds</h3><p>We skip the days when a temple is at its fullest, and send the rules before you leave.</p></li>
+        <li class="rise"><h3>A checklist for each temple, and vegetarian meals</h3><p>What to wear, what to leave behind, and vegetarian food throughout.</p></li>
+      </ol>
+      <p class="more"><a href="how-we-travel/index.html">How we travel, in full →</a></p>
+    </div>
+  </div>
 </section>
 
-<section class="wrap section cta">
-  <h2>Have a circuit in mind?</h2>
-  <p>Tell us which one, and roughly when. We reply on WhatsApp with dates and the price for your group.</p>
-  <p><a class="btn btn-wa" href="https://wa.me/917975591302?text=Hi%20Parikrama%2C%20I%27d%20like%20to%20know%20more%20about%20your%20temple%20circuits." rel="noopener">Chat on WhatsApp</a></p>
+<section class="scene dark" id="steps">
+  <div class="open"><div class="wrap">
+    <div class="section-head">
+      <h2>How a trip comes together</h2>
+    </div>
+  </div></div>
+  <div class="body">
+    <div class="decos" aria-hidden="true"><svg class="deco rangoli" id="rangoli" viewBox="-262 -262 524 524"></svg></div>
+    <div class="wrap">
+      <ol class="steps">
+        <li class="rise"><h3>Choose a circuit and message us</h3><p>Tell us the circuit, the month you have in mind and how many of you are travelling.</p></li>
+        <li class="rise"><h3>We confirm dates, price and hotels</h3><p>You get the departure date, the price for those dates and the name of each hotel.</p></li>
+        <li class="rise"><h3>We help you book darshan and aarti</h3><p>Tickets go on your own ID at the official rate, as soon as each booking window opens.</p></li>
+        <li class="rise"><h3>A coordinator travels with the group</h3><p>From the first pickup to the last drop, one person from Parikrama is with you.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="scene light" id="contact">
+  <div class="open"><div class="wrap"></div></div>
+  <div class="lampzone">
+    <div class="wrap">
+      <div class="cta" id="cta">
+        <h2>Have a circuit in mind?</h2>
+        <p>Tell us which one, and roughly when. We reply on WhatsApp with dates and the price for your group.</p>
+        <p><a class="btn" href="https://wa.me/917975591302?text=Hi%20Parikrama%2C%20I%27d%20like%20to%20know%20more%20about%20your%20temple%20circuits." rel="noopener">Plan my trip</a></p>
+      </div>
+    </div>
+  </div>
 </section>
 </main>
 <footer class="site-footer">
@@ -161,11 +248,7 @@
       <a href="questions/index.html">Questions</a>
       <a href="contact/index.html">Contact</a>
     </p>
-  </div>
+<p class="photo-note">Illustration, not a photograph of the place.</p>  </div>
 </footer>
-<div class="wa-bar">
-  <a class="btn btn-wa" href="https://wa.me/917975591302?text=Hi%20Parikrama%2C%20I%27d%20like%20to%20know%20more%20about%20your%20temple%20circuits." rel="noopener">
-Chat on WhatsApp  </a>
-</div>
 </body>
 </html>
