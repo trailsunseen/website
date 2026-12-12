@@ -158,7 +158,7 @@ def test_31_phone_plan_trip_opens_whatsapp_with_details(page, device):
     href = page.get_attribute("#s-wa", "href")
     assert href.startswith(f"https://wa.me/{WA_NUMBER}?text="), href
     msg = urllib.parse.unquote(href.split("text=", 1)[1])
-    assert msg.startswith("Hi Trails Unseen")
+    assert msg.startswith("Hi TrailsUnseen")
     assert "Divine Trilogy" in msg and "Jan" in msg and "2 adults" in msg, msg
     assert page.get_attribute("#s-wa", "target") == "_blank"
 
@@ -340,12 +340,12 @@ def test_64_privacy_and_terms_open_and_close(page, device):
 # ───────────────────────── 8. Content, brand and sharing ─────────────────────────
 
 def test_70_brand_and_wording(page, device):
-    """The brand is Trails Unseen everywhere; no Parikrama/goParikrama left over."""
+    """The brand is TrailsUnseen everywhere; no Parikrama/goParikrama left over."""
     text = page.evaluate("""() => { let t = document.body.innerText;
       return t; }""") + page.title()
     found = [w for w in BANNED if (w in text if w in ("NaN", "undefined") else w.lower() in text.lower())]
     assert not found, f"unwanted words on the page: {found}"
-    assert page.title().startswith("Trails Unseen")
+    assert page.title().startswith("TrailsUnseen")
 
 
 def test_71_whatsapp_preview_tags():
@@ -353,7 +353,7 @@ def test_71_whatsapp_preview_tags():
     def meta(attr, name):
         m = re.search(rf'<meta {attr}="{re.escape(name)}" content="([^"]*)"', html)
         return m and m.group(1)
-    assert meta("property", "og:title", ).startswith("Trails Unseen")
+    assert meta("property", "og:title", ).startswith("TrailsUnseen")
     assert len(meta("property", "og:description") or "") > 40
     img = meta("property", "og:image")
     assert img and img.startswith("https://")
@@ -380,3 +380,11 @@ def test_99_full_page_screenshot(page, device):
     page.evaluate("window.scrollTo(0, 0)")
     page.wait_for_timeout(500)
     page.screenshot(path=str(SHOTS / f"full-{device}.png"), full_page=True)
+
+
+def test_12_hero_title_wraps_sensibly(page, device):
+    """The big title must not be squeezed into one word per line (max 3 lines on phones, 2 on wider screens)."""
+    lines = page.evaluate("""() => { const r = document.createRange(); r.selectNodeContents(document.querySelector('.hero h1'));
+      return new Set([...r.getClientRects()].map(x => Math.round(x.top))).size; }""")
+    limit = 3 if page.viewport_size["width"] <= 760 else 2
+    assert lines <= limit, f"title runs to {lines} lines on {page.device} (max {limit})"
