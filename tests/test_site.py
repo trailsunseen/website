@@ -18,9 +18,9 @@ from helpers import (active_index, assert_clean, fully_visible, no_horizontal_sc
                      overflowing_text, scroll_to)
 
 WA_NUMBER = "917975591302"
-LOGO = ".top .lg img:visible, .top .lg2:visible"   # header logo: whichever version this screen shows
+LOGO = ".top .lg2:visible"   # header logo: whichever version this screen shows
 LAUNCH = dt.date(2027, 1, 5)
-BANNED = ["goparikrama", "Bengaluru", "Bangalore", "TripinGuru", "Trails Unseen", "lorem", "undefined", "NaN", "[object"]
+BANNED = ["goparikrama", "Bengaluru", "Bangalore", "TripinGuru", "Parikrama", "lorem", "undefined", "NaN", "[object"]
 
 
 def expected_default_date():
@@ -75,7 +75,7 @@ def test_10_hero_title_subtitle_logo_and_search_visible(page, device):
         fully_visible(page, sel, what)
     # Text width = where the words actually are; text height = the element's line boxes
     # (font glyph boxes can be taller than the lines and would give false overlaps).
-    boxes = page.evaluate("""() => ['.hero h1','.hero p.sub','LOGO','#search'].map(s => {const e=s==='LOGO'?[...document.querySelectorAll('.top .lg img, .top .lg2')].find(x=>x.offsetParent&&x.getBoundingClientRect().width):document.querySelector(s);let r=e.getBoundingClientRect();if(/^(H1|P)$/.test(e.tagName)){const g=document.createRange();g.selectNodeContents(e);const rs=[...g.getClientRects()];const b=e.getBoundingClientRect();r={left:Math.min(...rs.map(x=>x.left)),top:b.top,right:Math.max(...rs.map(x=>x.right)),bottom:b.bottom}}return [s,r.left,r.top,r.right,r.bottom]})""")
+    boxes = page.evaluate("""() => ['.hero h1','.hero p.sub','LOGO','#search'].map(s => {const e=s==='LOGO'?[...document.querySelectorAll('.top .lg2')].find(x=>x.offsetParent&&x.getBoundingClientRect().width):document.querySelector(s);let r=e.getBoundingClientRect();if(/^(H1|P)$/.test(e.tagName)){const g=document.createRange();g.selectNodeContents(e);const rs=[...g.getClientRects()];const b=e.getBoundingClientRect();r={left:Math.min(...rs.map(x=>x.left)),top:b.top,right:Math.max(...rs.map(x=>x.right)),bottom:b.bottom}}return [s,r.left,r.top,r.right,r.bottom]})""")
     for i, a in enumerate(boxes):
         for b in boxes[i + 1:]:
             overlap = not (a[3] <= b[1] + 1 or b[3] <= a[1] + 1 or a[4] <= b[2] + 1 or b[4] <= a[2] + 1)
@@ -158,7 +158,7 @@ def test_31_phone_plan_trip_opens_whatsapp_with_details(page, device):
     href = page.get_attribute("#s-wa", "href")
     assert href.startswith(f"https://wa.me/{WA_NUMBER}?text="), href
     msg = urllib.parse.unquote(href.split("text=", 1)[1])
-    assert msg.startswith("Hi Parikrama")
+    assert msg.startswith("Hi Trails Unseen")
     assert "Divine Trilogy" in msg and "Jan" in msg and "2 adults" in msg, msg
     assert page.get_attribute("#s-wa", "target") == "_blank"
 
@@ -340,13 +340,12 @@ def test_64_privacy_and_terms_open_and_close(page, device):
 # ───────────────────────── 8. Content, brand and sharing ─────────────────────────
 
 def test_70_brand_and_wording(page, device):
-    """Everywhere on the page says Parikrama. Only the logo itself (image and its wordmark) may read goParikrama."""
+    """The brand is Trails Unseen everywhere; no Parikrama/goParikrama left over."""
     text = page.evaluate("""() => { let t = document.body.innerText;
-      for (const e of document.querySelectorAll('.lg, .lg2')) { const w = e.innerText.trim(); if (w) t = t.replace(w, ''); }
       return t; }""") + page.title()
     found = [w for w in BANNED if (w in text if w in ("NaN", "undefined") else w.lower() in text.lower())]
     assert not found, f"unwanted words on the page: {found}"
-    assert page.title().startswith("Parikrama")
+    assert page.title().startswith("Trails Unseen")
 
 
 def test_71_whatsapp_preview_tags():
@@ -354,7 +353,7 @@ def test_71_whatsapp_preview_tags():
     def meta(attr, name):
         m = re.search(rf'<meta {attr}="{re.escape(name)}" content="([^"]*)"', html)
         return m and m.group(1)
-    assert meta("property", "og:title", ).startswith("Parikrama")
+    assert meta("property", "og:title", ).startswith("Trails Unseen")
     assert len(meta("property", "og:description") or "") > 40
     img = meta("property", "og:image")
     assert img and img.startswith("https://")
