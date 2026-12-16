@@ -5,10 +5,19 @@
   function planUrl(number, template, v) {
     return "https://wa.me/" + number + "?text=" + encodeURIComponent(template.replace(/\{(\w+)\}/g, function (m, k) { return k in v ? v[k] : m; }));
   }
-  /* "+91 98765 43210", "098765 43210" and "9876543210" are the same number. "" when it is not an Indian mobile. */
-  function mobile(text) {
-    var d = String(text).replace(/\D/g, "").replace(/^(0091|91|0)(?=\d{10}$)/, "");
-    return /^[6-9]\d{9}$/.test(d) ? d : "";
+  /* The number typed, with the country picked beside it. An Indian mobile comes back as its 10 digits, any other
+     number as "+" and all its digits, and "" when it cannot be a phone number. A number typed with + or 00 says its
+     own country, whatever is picked. "+91 98765 43210", "098765 43210" and "9876543210" are the same number. */
+  function mobile(text, code) {
+    var t = String(text).trim(), d = t.replace(/\D/g, "");
+    if (code === undefined) code = "91";
+    if (/^\(?(\+|00)/.test(t)) { d = d.replace(/^00/, ""); code = (d.match(/^(91|1)/) || [""])[0]; d = d.slice(code.length); }
+    else if (!code) return "";
+    d = d.replace(/^0+/, "");
+    if (code === "91") { d = d.replace(/^91(?=\d{10}$)/, ""); return /^[6-9]\d{9}$/.test(d) ? d : ""; }
+    if (code === "1") { d = d.replace(/^1(?=\d{10}$)/, ""); return /^[2-9]\d{9}$/.test(d) ? "+1" + d : ""; }
+    if (code && d.indexOf(code) === 0 && d.length - code.length >= 8) d = d.slice(code.length);
+    return /^[1-9]\d{7,14}$/.test(code + d) && d.length >= 7 ? "+" + code + d : "";
   }
   if (typeof document === "undefined") {   /* loaded by the tests in node */
     module.exports = { planUrl: planUrl, mobile: mobile };
@@ -46,6 +55,14 @@
   });
   if (location.hash === "#plan") window.addEventListener("load", function () { form.scrollIntoView({ block: "center", behavior: "auto" }); });
 
+  /* What to type depends on the country picked. */
+  function hint() {
+    var code = $("en-cc").value;
+    $("en-tel").placeholder = code === "91" ? "10-digit number" : code ? "Your number" : "+ country code and number";
+    $("er-tel").textContent = "";
+  }
+  $("en-cc").addEventListener("change", hint); hint();
+
   function save(lead) {
     var url = form.getAttribute("data-leads"), stop, timer;
     if (!url) return Promise.resolve(false);
@@ -55,10 +72,10 @@
       .catch(function () { return false; }).then(function (ok) { clearTimeout(timer); return ok; });
   }
   form.addEventListener("submit", function (e) {
-    var name = $("en-name").value.trim(), tel = mobile($("en-tel").value), button = form.querySelector("button"), v;
+    var name = $("en-name").value.trim(), code = $("en-cc").value, tel = mobile($("en-tel").value, code), button = form.querySelector("button"), v;
     e.preventDefault();
     $("er-name").textContent = name.length < 2 ? "Please enter your name." : "";
-    $("er-tel").textContent = tel ? "" : "Please enter a 10-digit mobile number.";
+    $("er-tel").textContent = tel ? "" : code === "91" ? "Please enter a 10-digit mobile number, or pick your country." : code ? "Please check the number." : "Please start with + and your country code.";
     if (name.length < 2) { $("en-name").focus(); return; }
     if (!tel) { $("en-tel").focus(); return; }
     v = { circuit: $("en-c").value, month: $("en-m").value || form.getAttribute("data-no-month"), travellers: $("en-n").value, name: name };

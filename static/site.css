@@ -97,8 +97,6 @@ li { margin-bottom: 0.45rem; }
 .photo-hero { height: 100%; }
 .photo-banner { aspect-ratio: 5 / 2; border-radius: 0.35rem; margin-bottom: 2.5rem; }
 .photo-card { aspect-ratio: 3 / 2; width: auto; margin: -1.75rem -1.75rem 1.5rem; }
-.photo-note { color: var(--muted); font-size: 0.92rem; }
-.page-head .photo-note { margin-top: -2rem; margin-bottom: 2.5rem; }
 
 /* Cards */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 2.5rem 2rem; }
@@ -299,9 +297,9 @@ html:not(.js) .beat { min-height: 0; padding-top: 3rem; padding-bottom: 3rem; }
 .feature h3 { margin: 0.4rem 0 1rem; font-size: 1.5rem; }
 .feature .tell-place { margin-top: 2.2rem; }
 .feature-line { max-width: 32rem; margin-top: 0.6rem; font-size: 1.06rem; font-weight: 400; line-height: 1.5; }
-.feature .land-go { margin-top: 1.8rem; } .feature .ai { margin-top: 1.4rem; }
+.feature .land-go { margin-top: 1.8rem; }
 .poster-visit { font-size: 0.95rem; font-weight: 400; line-height: 1.4; }
-@media (max-width: 760px) { .feature { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; } .feature-text { display: contents; } .feature h2 { order: -2; } .feature .reel { order: -1; width: 100%; max-width: 20rem; margin: 0.8rem 0 0.6rem; } .feature h3, .feature .tell-place, .feature-line, .feature .ai { margin: 0; } .feature .land-go { margin-top: 0.6rem; } }
+@media (max-width: 760px) { .feature { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; } .feature-text { display: contents; } .feature h2 { order: -2; } .feature .reel { order: -1; width: 100%; max-width: 20rem; margin: 0.8rem 0 0.6rem; } .feature h3, .feature .tell-place, .feature-line { margin: 0; } .feature .land-go { margin-top: 0.6rem; } }
 .posters { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1rem; }
 .poster { position: relative; aspect-ratio: 9 / 15; border-radius: 18px; overflow: hidden; background: #1a0c08; }
 .poster .mini, .poster .reel { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; }
@@ -312,7 +310,6 @@ html:not(.js) .beat { min-height: 0; padding-top: 3rem; padding-bottom: 3rem; }
 .poster .mini ~ .poster-text { pointer-events: auto; }
 .poster:hover h3 a { text-decoration: underline; text-underline-offset: 0.15em; text-decoration-thickness: 1px; }
 .reel.on ~ .poster-text { display: none; }
-.ai { font-size: 0.85rem; opacity: 0.8; }
 @media (max-width: 1000px) {
   .posters { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(-1 * var(--edge)); padding: 0 var(--edge); scroll-padding: var(--edge); scrollbar-width: none; }
   .posters::-webkit-scrollbar { display: none; }
@@ -437,6 +434,7 @@ html:not(.js) .home .site-header { background: #0b0f0d; padding-bottom: 0.7rem; 
 .faqs details[open] summary::after { content: "–"; }
 .faqs summary:focus-visible { outline: 3px solid var(--wa); outline-offset: 2px; }
 .faqs details p { padding-bottom: 1.3rem; max-width: 40rem; line-height: 1.55; }
+.faqs details p:not(:last-child) { padding-bottom: 0.7rem; }
 @media (max-width: 900px) { .faqs { columns: 1; } .faqs section { padding-top: 2.4rem; } }
 
 .home .card.small .txt { padding: 0.8rem 0.9rem 1rem; }
@@ -468,7 +466,6 @@ html:not(.js) .home .site-header { background: #0b0f0d; padding-bottom: 0.7rem; 
 .home .site-footer .wrap { max-width: none; padding: 0 var(--edge); display: grid; gap: 0.5rem; }
 .home .site-footer .wordmark { color: inherit; font-size: 1.2rem; font-weight: 500; margin: 0; }
 .home .site-footer a { color: inherit; text-underline-offset: 0.25em; }
-.home .site-footer .photo-note { color: inherit; font-size: 0.9rem; opacity: 0.85; }
 
 /* Things rise into place as they scroll into view. Without the script, or with motion switched off, they are simply there. */
 .rise { transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.8s; }
@@ -482,6 +479,7 @@ html:not(.js) .home .site-header { background: #0b0f0d; padding-bottom: 0.7rem; 
 .field label { display: block; margin-bottom: 0.35rem; font-size: 0.92rem; font-weight: 500; line-height: 1.4; }
 .enquiry select, .enquiry input:not(.pot) { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 3.1rem; margin: 0; padding: 0 0.9rem; border: 1px solid #84928c; border-radius: 10px; background-color: #fff; color: inherit; font: inherit; font-size: 1rem; }
 .enquiry select { cursor: pointer; padding-right: 2.2rem; text-overflow: ellipsis; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2355625c' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 0.9rem center / 0.75rem; }
+.enquiry .phone { display: grid; grid-template-columns: 7.4rem minmax(0, 1fr); gap: 0.5rem; }
 .enquiry input::placeholder { color: #6b7872; opacity: 1; }
 .enquiry select:focus-visible, .enquiry input:focus-visible { outline: 2px solid #136c43; outline-offset: 1px; }
 .home .enquiry p { text-shadow: none; }

@@ -68,7 +68,8 @@ def test_an_enquiry_needs_a_name_and_a_number_then_opens_whatsapp(page, device):
 def test_a_question_opens(page, device):
     first = page.locator("#questions details").first
     first.locator("summary").click()
-    assert first.locator("p").is_visible()
+    lines = first.locator("p").all()   # an answer can have more than one paragraph
+    assert lines and all(p.is_visible() for p in lines)
 
 
 def test_links_inside_the_site_go_somewhere():
