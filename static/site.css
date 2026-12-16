@@ -158,9 +158,21 @@ td:first-child { font-weight: 700; white-space: nowrap; }
 .cta p { max-width: 36rem; margin-left: auto; margin-right: auto; }
 
 /* Footer */
-.site-footer { background: var(--band); margin-top: var(--space); padding: 3.5rem 0; color: var(--muted); font-size: 0.92rem; }
-.site-footer .wordmark { color: var(--ink); margin-bottom: 0.5rem; }
-.footer-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+.site-footer { position: relative; z-index: 2; margin-top: var(--space); padding: 4.5rem 0 2rem; background: #0b0f0d; color: rgba(255, 255, 255, 0.78); font-size: 0.95rem; line-height: 1.5; }
+.foot { display: grid; grid-template-columns: 1.5fr 1.3fr 1fr 1.1fr; gap: 2.5rem 3.5rem; }
+.site-footer .foot-brand p { max-width: 19rem; margin: 0.9rem 0 0; }
+.site-footer .tel { white-space: nowrap; }
+.site-footer .wordmark { color: #ffffff; margin: 0; }
+.site-footer .foot h2 { margin: 0 0 0.6rem; font-family: var(--sans); font-size: 0.95rem; font-weight: 500; color: #ffb347; }
+.site-footer ul { list-style: none; margin: 0; padding: 0; }
+.site-footer li { margin: 0; }
+.site-footer li a, .foot-end a { display: inline-block; padding: 0.35rem 0; }
+.site-footer a { color: #ffffff; text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+.site-footer a:focus-visible { outline: 2px solid #ffb347; outline-offset: 3px; }
+.foot-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.3rem 2rem; margin-top: 3.5rem; padding-top: 1.2rem; border-top: 1px solid rgba(255, 255, 255, 0.18); font-size: 0.9rem; }
+.foot-end p { margin: 0; }
+@media (max-width: 900px) { .foot { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.2rem 1.5rem; } .foot-brand, .foot nav:last-child { grid-column: 1 / -1; } }
 
 /* WhatsApp bar: always within reach */
 .wa-bar { position: fixed; right: 1rem; bottom: 1rem; z-index: 5; }
@@ -206,6 +218,7 @@ td:first-child { font-weight: 700; white-space: nowrap; }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--night) 0%, rgba(11, 15, 13, 0.62) 34%, rgba(11, 15, 13, 0) 74%); }
 .hero-text { position: absolute; z-index: 2; left: var(--edge); right: var(--edge); bottom: 8vh; display: grid; gap: 1.1rem; justify-items: start; }
 .home .hero h1 { font-size: clamp(2.3rem, 4.8vw, 4.1rem); line-height: 1.12; max-width: 17ch; text-shadow: 0 2px 40px rgba(20, 6, 2, 0.5); }
+.whole { white-space: nowrap; }  /* keeps "Storyteller-led" on one line */
 .hero .lede { font-size: clamp(1rem, 1.25vw, 1.125rem); font-weight: 400; max-width: 35rem; text-shadow: 0 1px 14px rgba(20, 6, 2, 0.7); }
 @media (max-width: 1100px) { .home .hero .place { display: none; } }
 /* The planner: where, when, how many people, one button. */
@@ -295,12 +308,13 @@ html:not(.js) .beat { min-height: 0; padding-top: 3rem; padding-bottom: 3rem; }
 .tales-intro { font-size: clamp(1rem, 1.25vw, 1.125rem); margin-top: 0.9rem; }
 /* The film, told large, with what it is and where you hear it. */
 .feature { display: grid; grid-template-columns: minmax(0, 23rem) minmax(0, 1fr); gap: 3rem 5vw; align-items: center; margin-bottom: 14vh; }
+.home .feature .feature-intro { max-width: 32rem; margin-top: 0.9rem; font-size: clamp(1rem, 1.25vw, 1.125rem); line-height: 1.5; }
 .feature h3 { margin: 0.4rem 0 1rem; font-size: 1.5rem; }
 .feature .tell-place { margin-top: 2.2rem; }
 .feature-line { max-width: 32rem; margin-top: 0.6rem; font-size: 1.06rem; font-weight: 400; line-height: 1.5; }
 .feature .land-go { margin-top: 1.8rem; }
 .poster-visit { font-size: 0.95rem; font-weight: 400; line-height: 1.4; }
-@media (max-width: 760px) { .feature { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; } .feature-text { display: contents; } .feature h2 { order: -2; } .feature .reel { order: -1; width: 100%; max-width: 20rem; margin: 0.8rem 0 0.6rem; } .feature h3, .feature .tell-place, .feature-line { margin: 0; } .feature .land-go { margin-top: 0.6rem; } }
+@media (max-width: 760px) { .feature { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; } .feature-text { display: contents; } .feature h2 { order: -3; } .home .feature .feature-intro { order: -2; margin: 0; } .feature .reel { order: -1; width: 100%; max-width: 20rem; margin: 0.8rem 0 0.6rem; } .feature h3, .feature .tell-place, .feature-line { margin: 0; } .feature .land-go { margin-top: 0.6rem; } }
 .posters { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1rem; }
 .poster { position: relative; aspect-ratio: 9 / 15; border-radius: 18px; overflow: hidden; background: #1a0c08; }
 .poster .mini, .poster .reel { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; }
@@ -399,6 +413,7 @@ html:not(.js) .home .site-header { background: #0b0f0d; padding-bottom: 0.7rem; 
 
 .home .lines { max-width: none; white-space: pre-line; text-wrap: balance; }
 @media (max-width: 620px) { .home #why .lines { font-size: 1.65rem; } }
+.home #why > .under { max-width: 52rem; }
 /* What is arranged, and the way to the form. On the same ground as the section above: the picture fades into it on every side. */
 .plain.arranged { display: grid; align-items: center; min-height: min(76vh, 40rem); padding: 3rem var(--edge) 5rem; overflow: hidden; }
 .arranged img { position: absolute; z-index: 0; right: 0; top: 0; width: 80%; height: 100%; object-fit: cover; object-position: 100% 70%;
@@ -474,10 +489,8 @@ html:not(.js) .home .site-header { background: #0b0f0d; padding-bottom: 0.7rem; 
 .next span { position: relative; padding: 8rem var(--edge) 3rem; width: 100%; font-family: var(--serif); font-size: clamp(1.7rem, 3.4vw, 2.8rem); line-height: 1.15; background: linear-gradient(rgba(11, 15, 13, 0), rgba(11, 15, 13, 0.85)); }
 .next small { display: block; font-family: var(--sans); font-size: 1.02rem; font-weight: 500; color: #ffcf8a; margin-bottom: 0.8rem; }
 
-.home .site-footer { position: relative; z-index: 2; margin-top: 0; padding: 4rem 0 4rem; color: #ffffff; font-size: 0.9rem; background: var(--night); }
-.home .site-footer .wrap { max-width: none; padding: 0 var(--edge); display: grid; gap: 0.5rem; }
-.home .site-footer .wordmark { color: inherit; font-size: 1.2rem; font-weight: 500; margin: 0; }
-.home .site-footer a { color: inherit; text-underline-offset: 0.25em; }
+.home .site-footer { margin-top: 0; }
+.home .site-footer .wrap { max-width: none; padding: 0 var(--edge); }
 
 /* Things rise into place as they scroll into view. Without the script, or with motion switched off, they are simply there. */
 .rise { transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.8s; }

@@ -58,7 +58,7 @@
   /* What to type depends on the country picked. */
   function hint() {
     var code = $("en-cc").value;
-    $("en-tel").placeholder = code === "91" ? "10-digit number" : code ? "Your number" : "+ country code and number";
+    $("en-tel").placeholder = code ? "WhatsApp number" : "+ code and number";
     $("er-tel").textContent = "";
   }
   $("en-cc").addEventListener("change", hint); hint();
