@@ -1,4 +1,4 @@
-"""Shared setup for the Parikrama UI tests.
+"""Shared setup for the site's tests.
 
 Serves the site folder over local HTTP, opens it in a real browser at each
 device size, and records console errors, page errors and failed requests so
@@ -8,6 +8,7 @@ import functools
 import http.server
 import os
 import pathlib
+import re
 import shutil
 import socketserver
 import threading
@@ -16,7 +17,7 @@ import pytest
 from playwright.sync_api import sync_playwright
 
 SITE = pathlib.Path(os.environ.get("SITE_DIR", pathlib.Path(__file__).resolve().parent.parent))
-SHOTS = pathlib.Path(os.environ.get("SHOTS_DIR", "/tmp/parikrama-shots"))
+SHOTS = pathlib.Path(os.environ.get("SHOTS_DIR", "/tmp/trailsunseen-shots"))
 
 # Device sizes every test runs on. Small phones catch most layout breaks.
 DEVICES = {
@@ -81,7 +82,8 @@ def page(browser, base_url, device, request):
     pg = ctx.new_page()
     pg.errors = []
     pg.on("pageerror", lambda e: pg.errors.append(f"page error: {e}"))
-    pg.on("console", lambda m: m.type == "error" and "Failed to load resource" not in m.text and pg.errors.append(f"console error: {m.text}"))
+    # The test build of WebKit has no 3x icons for its own video player, and says so on any page with a video.
+    pg.on("console", lambda m: m.type == "error" and "Failed to load resource" not in m.text and "Button failed to load, iconName" not in m.text and pg.errors.append(f"console error: {m.text}"))
     pg.on("requestfailed", lambda r: r.url.startswith(base_url) and pg.errors.append(f"request failed: {r.url}"))
 
     def failed(resp):
@@ -89,7 +91,7 @@ def page(browser, base_url, device, request):
             pg.errors.append(f"HTTP {resp.status}: {resp.url}")
     pg.on("response", failed)
     # Never really leave the site: WhatsApp / Google Script calls are recorded, not sent.
-    pg.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base_url) or "fonts.g" in r.request.url else r.abort())
+    pg.route(re.compile(r"^https?://(?!127\.0\.0\.1)"), lambda r: r.abort())
     pg.add_init_script("window.__opened=[];window.open=(u)=>{window.__opened.push(String(u));return {opener:1}};")
     pg.goto(base_url)
     pg.wait_for_load_state("networkidle")
