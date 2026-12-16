@@ -45,31 +45,6 @@
     addEventListener("resize", function () { measure(); ask(); });
     addEventListener("load", function () { measure(); paint(); });
     measure(); paint();
-    if (!still) petals();
-  }
-
-  /* Marigold petals drift on plain backgrounds only, never over a picture: they are drawn inside the edges of
-     those sections, and the posters and photos there sit on top of them. */
-  function petals() {
-    var cv = document.getElementById("petals"); if (!cv) return;
-    var c = cv.getContext("2d"), W, H, d, bits = [], last = scrollY, where = $$(".plain, .tales, .day"), i;
-    function size() { d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; }
-    for (i = 0; i < (innerWidth < 760 ? 14 : 34); i++) bits.push({ x: Math.random(), y: Math.random(), r: 1.4 + Math.random() * 2.8, v: 0.25 + Math.random() * 0.5, a: Math.random() * 6, s: (Math.random() - 0.5) * 0.03, c: Math.random() > 0.5 ? "#ffd24a" : "#f5831f" });
-    addEventListener("resize", size); size();
-    (function loop() {
-      var dy = scrollY - last, on = false; last = scrollY;
-      c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, W, H);
-      c.save(); c.beginPath();
-      where.forEach(function (el) { var r = el.getBoundingClientRect(); if (r.bottom > 0 && r.top < H) { on = true; c.rect(0, r.top, W, r.height); } });
-      c.clip();
-      if (on) bits.forEach(function (b) {
-        b.a += b.s; b.x += Math.sin(b.a * 2) * 0.35 / W; b.y += (b.v - dy * 0.25) / H;
-        b.y = ((b.y + 0.05) % 1.1 + 1.1) % 1.1 - 0.05;
-        c.globalAlpha = 0.5; c.fillStyle = b.c; c.beginPath(); c.ellipse(b.x * W, b.y * H, b.r * 1.6, b.r * 3.4, b.a, 0, 6.3); c.fill();
-      });
-      c.restore();
-      requestAnimationFrame(loop);
-    })();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
