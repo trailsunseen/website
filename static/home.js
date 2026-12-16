@@ -23,6 +23,8 @@
       var vh = innerHeight, here = -1, side = document.querySelector(".trail");
       if (side) side.classList.toggle("on-plain", $$(".plain, .close").some(function (el) { var r = el.getBoundingClientRect(); return r.top < vh / 2 && r.bottom > vh / 2; }));
       document.getElementById("head").classList.toggle("on-plain", $$(".plain, .close").some(function (el) { var r = el.getBoundingClientRect(); return r.top < 36 && r.bottom > 36; }));
+      /* The day's pictures run under the dots, across people's faces: step aside there. */
+      if (side && day) { var b = day.getBoundingClientRect(); side.classList.toggle("away", b.top < vh * 0.7 && b.bottom > vh * 0.3); }
       stops.forEach(function (el, i) { if (el.getBoundingClientRect().top < vh * 0.5) here = i; });
       trail.forEach(function (a, i) { a.classList.toggle("on", i === here); });
       $$(".rise:not(.in)").forEach(function (el) { if (el.getBoundingClientRect().top < vh * 0.88) el.classList.add("in"); });

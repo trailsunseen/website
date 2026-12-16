@@ -257,6 +257,7 @@ html:not(.js) .beat { min-height: 0; padding-top: 3rem; padding-bottom: 3rem; }
 .trail { display: none; }
 @media (min-width: 901px) {
   .js .trail { position: fixed; z-index: 40; right: 1.5rem; top: 50%; transform: translateY(-50%); display: grid; gap: 0; }
+  .js .trail { transition: opacity 0.3s, visibility 0.3s; } .js .trail.away { opacity: 0; visibility: hidden; }
   .trail::before { content: ""; position: absolute; right: 0.5rem; top: 1.2rem; bottom: 1.2rem; width: 1px; background: rgba(255, 255, 255, 0.4); }
   .trail a { position: relative; display: flex; align-items: center; justify-content: flex-end; min-height: 2.4rem; padding-right: 1.9rem; color: #ffffff; font-size: 0.88rem; font-weight: 500; text-decoration: none; text-shadow: 0 0 10px rgba(11, 15, 13, 0.9); }
   .trail a::after { content: ""; position: absolute; right: 0.3rem; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: #ffffff; transition: transform 0.4s, box-shadow 0.4s, background 0.4s; }
@@ -413,6 +414,17 @@ html:not(.js) .home .site-header { background: #0b0f0d; padding-bottom: 0.7rem; 
     -webkit-mask-image: linear-gradient(transparent, #000 34%, #000 62%, transparent); mask-image: linear-gradient(transparent, #000 34%, #000 62%, transparent); }
 }
 /* What makes us different: four pictures in one row. */
+.home .plain > .departs { margin-top: 1.4rem; color: #b0420b; font-size: clamp(1.05rem, 1.35vw, 1.2rem); font-weight: 500; }
+/* The people behind it: a face, and their own words. */
+.people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 4rem; margin-top: 2.4rem; max-width: 64rem; }
+.people article { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1.5rem; align-items: center; }
+.people img, .face-gap { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; }
+.face-gap { display: grid; place-items: center; padding: 1rem; text-align: center; border: 1.5px dashed #84928c; color: #55625c; font-size: 0.92rem; }
+.people h3 { font-size: 1.35rem; }
+.people .role { margin: 0.2rem 0 0.7rem; color: #55625c; font-size: 0.95rem; }
+.people p { line-height: 1.5; text-wrap: pretty; }
+@media (max-width: 900px) { .people { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 620px) { .people article { grid-template-columns: 38% minmax(0, 1fr); gap: 1rem; } }
 .differ { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6rem; margin-top: 2.4rem; }
 .differ img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; }
 .differ h3 { margin: 1.1rem 0 0.4rem; font-size: 1.2rem; text-wrap: balance; }
