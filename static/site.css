@@ -68,7 +68,7 @@ li { margin-bottom: 0.45rem; }
 @media (max-width: 400px) {
   .site-header { gap: 0.25rem 0.5rem; padding-left: 1rem; padding-right: 1rem; }
   .site-header .wordmark { font-size: 1.15rem; gap: 0.4rem; }
-  .site-header .head-btn { font-size: 0.84rem; padding: 0.5rem 0.8rem; }
+  .site-header .head-btn, .home .site-header .head-btn { font-size: 0.84rem; padding: 0.5rem 0.8rem; }
   .site-header nav { justify-content: space-between; gap: 0.1rem 0.4rem; }
   .site-header nav a { font-size: 0.84rem; }
 }
@@ -444,7 +444,7 @@ html:not(.js) .home .site-header { background: #0b0f0d; padding-bottom: 0.7rem; 
 .home .card.small .meta { font-size: 0.85rem; }
 .home .sub { font-size: 1.3rem; }
 
-/* The end: first light, a hand held out, and the form as the first line of a story. */
+/* The end: first light, a hand held out, and the enquiry form. */
 .close { align-items: center; padding: 14vh var(--edge); color: #17211d; background: #ffffff; }
 .close img { object-position: 0 50%; }
 .close::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(90deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.82) 60%); }
@@ -475,33 +475,23 @@ html:not(.js) .home .site-header { background: #0b0f0d; padding-bottom: 0.7rem; 
 .js .rise:not(.in) { transform: translateY(30px); opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .js .rise:not(.in) { transform: none; opacity: 1; } .rise { transition: none; } }
 
-/* The enquiry form, on paper in the lamplight. */
-.enquiry { display: grid; grid-template-columns: 1.4fr 1fr; gap: 0.9rem; width: 100%; padding: 1.4rem; border-radius: 20px; background: #ffffff; color: #17211d; box-shadow: 0 18px 50px rgba(20, 8, 4, 0.35); }
-.enquiry label { display: grid; gap: 0.25rem; min-width: 0; }
-.enquiry label:first-of-type, .enquiry .wide, .enquiry .btn, .enquiry .err, .enquiry .small, .enquiry h3, .enquiry > p { grid-column: 1 / -1; }
-.enquiry label span { font-size: 0.85rem; font-weight: 500; color: #b0420b; }
-.enquiry select, .enquiry input { font: inherit; font-size: 1rem; font-weight: 400; width: 100%; min-height: 3rem; padding: 0 0.9rem; border: 1px solid rgba(23, 33, 29, 0.28); border-radius: 12px; background: #fff; color: inherit; }
+/* The enquiry form: a label above each box. */
+.enquiry { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem 1rem; width: 100%; padding: 1.8rem; border-radius: 20px; background: #ffffff; color: #17211d; box-shadow: 0 18px 50px rgba(20, 8, 4, 0.22); }
+.enquiry .wide, .enquiry .btn, .enquiry .small, .enquiry h3, .enquiry > p { grid-column: 1 / -1; }
+.field { min-width: 0; }
+.field label { display: block; margin-bottom: 0.35rem; font-size: 0.92rem; font-weight: 500; line-height: 1.4; }
+.enquiry select, .enquiry input:not(.pot) { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 3.1rem; margin: 0; padding: 0 0.9rem; border: 1px solid #84928c; border-radius: 10px; background-color: #fff; color: inherit; font: inherit; font-size: 1rem; }
+.enquiry select { cursor: pointer; padding-right: 2.2rem; text-overflow: ellipsis; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2355625c' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 0.9rem center / 0.75rem; }
+.enquiry input::placeholder { color: #6b7872; opacity: 1; }
 .enquiry select:focus-visible, .enquiry input:focus-visible { outline: 2px solid #136c43; outline-offset: 1px; }
 .home .enquiry p { text-shadow: none; }
-.home .enquiry .err { color: #a3200d; font-size: 0.9rem; font-weight: 500; margin-top: -0.5rem; }
+.home .enquiry .err { margin-top: 0.35rem; color: #a3200d; font-size: 0.9rem; font-weight: 500; line-height: 1.4; }
 .enquiry .err:empty { display: none; }
-.enquiry .small { font-size: 0.85rem; }
-.home .enquiry .btn { min-height: 3.3rem; font: inherit; font-weight: 500; cursor: pointer; display: grid; place-items: center; }
+.home .enquiry .btn { min-height: 3.3rem; margin-top: 0.2rem; font: inherit; font-weight: 500; cursor: pointer; display: grid; place-items: center; }
+.enquiry .small { font-size: 0.9rem; line-height: 1.5; color: #55625c; }
 .home .enquiry h3 { font-size: 1.6rem; }
-.enquiry .pot { position: absolute; left: -999px; width: 1px; min-height: 0; height: 1px; }
+.enquiry .pot { position: absolute; left: -999px; width: 1px; height: 1px; }
 .enquiry:focus { outline: none; }
-/* Written as a letter: each line is a sentence with its blank to fill. */
-.enquiry.letter { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; padding: 1.8rem 2.2rem 2rem; }
-.letter .line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.8rem; border-bottom: 1px solid rgba(23, 33, 29, 0.16); }
-.letter .line:focus-within { border-bottom-color: #136c43; box-shadow: 0 1px 0 #136c43; }
-.enquiry.letter label { display: block; flex: none; font-size: 1.12rem; line-height: 1.3; }
-.enquiry.letter select, .enquiry.letter input:not(.pot) { flex: 1 1 10rem; width: auto; min-width: 0; min-height: 3.4rem; padding: 0; border: 0; border-radius: 0; background-color: transparent; font-size: 1.12rem; color: #b0420b; }
-.enquiry.letter input::placeholder { color: rgba(23, 33, 29, 0.5); }
-.enquiry.letter select { cursor: pointer; -webkit-appearance: none; appearance: none; padding-right: 1.6rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23a3420c' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 0.2rem center / 0.8rem; }
-.enquiry.letter select:focus-visible, .enquiry.letter input:focus-visible { outline: none; }
-.home .enquiry.letter .err { margin: 0 0 0.3rem; }
-.home .enquiry.letter .btn { margin-top: 1rem; }
-.enquiry.letter .small { font-size: 0.92rem; line-height: 1.5; margin-top: 0.4rem; }
-@media (max-width: 620px) { .enquiry.letter { padding: 1.2rem 1.2rem 1.4rem; } .enquiry.letter label { font-size: 1.12rem; padding-top: 0.7rem; flex-basis: 100%; } .enquiry.letter select, .enquiry.letter input:not(.pot) { font-size: 1.12rem; min-height: 2.8rem; flex-basis: 100%; } }
+@media (max-width: 620px) { .enquiry { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); padding: 1.3rem 1.1rem 1.4rem; gap: 1rem 0.7rem; } .enquiry select { padding-left: 0.7rem; padding-right: 1.6rem; background-position: right 0.6rem center; } .field.own { grid-column: 1 / -1; } }
 
 @media print { .scene { display: none; } .home .site-header { position: static; } }

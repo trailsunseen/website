@@ -17,7 +17,7 @@
 <link rel="icon" href="static/emblem.svg" type="image/svg+xml">
 <link rel="preload" href="static/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="static/fonts/albert-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="static/site.css?v=74452064">
+<link rel="stylesheet" href="static/site.css?v=eaf14487">
 <script src="static/home.js?v=6a64830e"></script>
 <script src="static/story.js?v=c23d33fe" defer></script>
 <script src="static/plan.js?v=fee81a1c" defer></script>
@@ -277,23 +277,23 @@ It will give you its stories.</h2><p>One day in Kashi: how the usual tour spends
 <picture><img src="static/photos/home-boatman.jpg" alt="A boatman on the river at sunrise, holding out his hand" loading="lazy"></picture>  <div class="cta" id="cta">
     <h2 class="lines">Every story needs a first line.
 Write yours.</h2>
-    <form class="enquiry letter" id="plan" action="https://wa.me/917975591302" method="get" novalidate
+    <form class="enquiry" id="plan" action="https://wa.me/917975591302" method="get" novalidate
           data-leads="https://script.google.com/macros/s/AKfycbwPGmQ35UUaO4oqcyLXTVDM0xwsMZQ8LnbhAr06ZVDv4ejdjBSKneB3z7_A1WMy9yN5/exec" data-number="917975591302" data-message="Hi TrailsUnseen, I&#39;d like to plan the {circuit} journey. Month: {month}. Travellers: {travellers}. Name: {name}." data-no-month="not decided yet">
-      <div class="line"><label for="en-c">I want to walk into the stories of</label>
+      <div class="field wide"><label for="en-c">Where to?</label>
         <select id="en-c"><option value="Kashi – Prayagraj – Ayodhya" data-slug="kashi-prayagraj-ayodhya">Kashi – Ayodhya</option><option value="Haridwar – Rishikesh – Devprayag" data-slug="haridwar-rishikesh-devprayag">Haridwar – Rishikesh</option><option value="Braj: Vrindavan, Mathura and Govardhan" data-slug="braj">Braj</option></select></div>
-      <div class="line"><label for="en-m">The month I have in mind is</label>
+      <div class="field"><label for="en-m">When?</label>
         <select id="en-m"><option value="">Not sure yet</option><option>February 2027</option><option>March 2027</option><option>April 2027</option><option>May 2027</option><option>June 2027</option><option>July 2027</option><option>August 2027</option><option>September 2027</option><option>October 2027</option><option>November 2027</option><option>December 2027</option></select></div>
-      <div class="line"><label for="en-n">The number of us travelling is</label>
+      <div class="field"><label for="en-n">People</label>
         <select id="en-n"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></div>
-      <div class="line"><label for="en-name">My name is</label>
-        <input id="en-name" autocomplete="name" maxlength="80" placeholder="your name" aria-describedby="er-name"></div>
-      <p class="err" id="er-name" role="alert"></p>
-      <div class="line"><label for="en-tel">Write to me on WhatsApp at</label>
-        <input id="en-tel" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit number" aria-describedby="er-tel"></div>
-      <p class="err" id="er-tel" role="alert"></p>
+      <div class="field own"><label for="en-name">Your name</label>
+        <input id="en-name" autocomplete="name" maxlength="80" aria-describedby="er-name">
+        <p class="err" id="er-name" role="alert"></p></div>
+      <div class="field own"><label for="en-tel">WhatsApp number</label>
+        <input id="en-tel" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit number" aria-describedby="er-tel">
+        <p class="err" id="er-tel" role="alert"></p></div>
       <input class="pot" id="en-site" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn" type="submit">Begin my story</button>
-      <p class="small">We write back on WhatsApp within a day, with the dates, the price and the name of each hotel. There is nothing to pay here. We use your details only to contact you about your journey.</p>
+      <button class="btn" type="submit">Plan my journey</button>
+      <p class="small">We reply on WhatsApp within a day. There is nothing to pay here. We use your details only to contact you about your journey.</p>
     </form>
     <div class="enquiry done" id="plan-done" hidden tabindex="-1">
       <h3 id="done-title"></h3>
