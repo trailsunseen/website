@@ -370,7 +370,7 @@ html:not(.js) .strip > li { flex: none; }
 /* Plain ground: where the page says what we do. */
 .plain { --ink: #17211d; position: relative; background: #ffffff; color: #17211d; padding: 13vh var(--edge); font-weight: 400; }
 .plain > * { position: relative; z-index: 2; }
-.plain > h2, .asked h2 { font-size: clamp(1.65rem, 2.9vw, 2.5rem); max-width: 17ch; }
+.plain > h2, .home .people h2, .asked h2 { font-size: clamp(1.65rem, 2.9vw, 2.5rem); max-width: 17ch; }
 .plain + .plain { padding-top: 0; margin-top: -1px; }  /* -1px: no hairline of the dark page between two white sections */
 #journeys > h2 { max-width: none; white-space: pre-line; text-wrap: balance; }
 .home .plain > .under { margin-top: 1.4rem; font-size: clamp(1rem, 1.25vw, 1.125rem); line-height: 1.5; max-width: 44rem; text-wrap: pretty; }
@@ -430,16 +430,16 @@ html:not(.js) .home .site-header { background: #0b0f0d; padding-bottom: 0.7rem; 
 }
 /* What makes us different: four pictures in one row. */
 .home .plain > .departs { margin-top: 1.4rem; color: #b0420b; font-size: clamp(1.05rem, 1.35vw, 1.2rem); font-weight: 500; }
-/* The people behind it: a face, and their own words. */
-.people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 4rem; margin-top: 2.4rem; max-width: 64rem; }
-.people article { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1.5rem; align-items: center; }
-.people img, .face-gap { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; }
-.face-gap { display: grid; place-items: center; padding: 1rem; text-align: center; border: 1.5px dashed #84928c; color: #55625c; font-size: 0.92rem; }
-.people h3 { font-size: 1.35rem; }
-.people .role { margin: 0.2rem 0 0.7rem; color: #55625c; font-size: 0.95rem; }
-.people p { line-height: 1.5; text-wrap: pretty; }
-@media (max-width: 900px) { .people { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 620px) { .people article { grid-template-columns: 38% minmax(0, 1fr); gap: 1rem; } }
+/* The people behind it: who we are on the left, the names on the right. */
+.people { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem 6rem; align-items: center; }
+.people p { margin: 1rem 0 0; max-width: 32rem; font-size: clamp(1rem, 1.25vw, 1.125rem); line-height: 1.5; text-wrap: pretty; }
+.people .people-line { margin-top: 1.4rem; }
+.people ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; margin: 0; padding: 0; list-style: none; }
+.people li { margin: 0; padding-top: 1.4rem; border-top: 2px solid #136c43; }
+.people img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; margin-bottom: 1.2rem; }
+.people h3 { font-size: clamp(1.35rem, 1.8vw, 1.6rem); }
+.people .role { margin-top: 0.3rem; color: #55625c; font-size: 1rem; }
+@media (max-width: 820px) { .people { grid-template-columns: minmax(0, 1fr); } .people ul { gap: 1.25rem; } }
 .differ { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6rem; margin-top: 2.4rem; }
 .differ img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; }
 .differ h3 { margin: 1.1rem 0 0.4rem; font-size: 1.2rem; text-wrap: balance; }
