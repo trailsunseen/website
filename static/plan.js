@@ -83,6 +83,8 @@
     save({ name: name, mobile: tel, journey: v.circuit, month: v.month, travellers: v.travellers, website: $("en-site").value,
            from: query.get("from") || document.referrer || "direct", device: innerWidth <= 820 ? "phone" : "computer" }).then(function (saved) {
       button.disabled = false; button.textContent = "Send";
+      /* Counted without the name or the number. generate_lead is Google Analytics' own name for an enquiry. */
+      if (window.track) window.track(saved ? "generate_lead" : "enquiry_not_saved", { journey: v.circuit, month: v.month, travellers: v.travellers, from: query.get("from") || "" });
       $("done-title").textContent = saved ? "Thank you, " + name.split(" ")[0] + "." : "One last step, " + name.split(" ")[0] + ".";
       $("done-text").textContent = saved ? "We have your details and will message you on WhatsApp within a day."
         : "Tap below and press Send in WhatsApp, so your details reach us.";
