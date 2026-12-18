@@ -61,7 +61,7 @@ def test_an_enquiry_needs_a_name_and_a_number_then_opens_whatsapp(page, device):
     page.locator("#plan button").click()
     page.locator("#plan-done").wait_for(state="visible")
     link = unquote(page.get_attribute("#done-wa", "href"))
-    assert link.startswith("https://wa.me/919611196655?text=") and "Test Person" in link
+    assert link.startswith("https://wa.me/919611186606?text=") and "Test Person" in link
     assert_clean(page)
 
 
