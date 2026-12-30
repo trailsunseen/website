@@ -7,7 +7,7 @@ import re
 from urllib.parse import unquote
 
 from conftest import SITE, desktop_only, mobile_only  # noqa: F401
-from helpers import assert_clean, no_horizontal_scroll
+from helpers import assert_clean, fully_visible, no_horizontal_scroll
 
 PAGES = sorted(str(p.relative_to(SITE)) for p in SITE.rglob("index.html") if not {"tests", "parikrama-v2"} & set(p.relative_to(SITE).parts))   # parikrama-v2: an older draft, kept as it was
 JOURNEYS = {"kashi-prayagraj-ayodhya", "haridwar-rishikesh-devprayag", "braj"}
@@ -54,14 +54,36 @@ def test_the_planner_fills_the_form(page, device):
 
 
 def test_an_enquiry_needs_a_name_and_a_number_then_opens_whatsapp(page, device):
+    """One tap saves the lead to the sheet and opens WhatsApp with the details typed in."""
+    saved = []
+    page.route(re.compile(r"^https://script\.google\.com/"), lambda r: (saved.append(r.request.post_data_json),
+               r.fulfill(status=200, content_type="application/json", body='{"ok":true}')))
     page.locator("#plan button").click()
     assert page.inner_text("#er-name") and page.inner_text("#er-tel")
+    assert page.evaluate("window.__opened.length") == 0, "WhatsApp must not open before the form is valid"
     page.fill("#en-name", "Test Person")
     page.fill("#en-tel", "98765 43210")
     page.locator("#plan button").click()
     page.locator("#plan-done").wait_for(state="visible")
+    opened = [unquote(u) for u in page.evaluate("window.__opened")]
+    assert len(opened) == 1 and opened[0].startswith("https://wa.me/919611186606?text=") and "Test Person" in opened[0]
+    assert "WhatsApp has opened" in page.inner_text("#done-text")
     link = unquote(page.get_attribute("#done-wa", "href"))
-    assert link.startswith("https://wa.me/919611186606?text=") and "Test Person" in link
+    assert link == opened[0] and page.locator("#done-wa").is_visible()
+    page.wait_for_timeout(300)
+    assert len(saved) == 1 and saved[0]["name"] == "Test Person" and saved[0]["mobile"] == "9876543210"
+    fully_visible(page, "#done-wa", "the WhatsApp button after an enquiry")
+    assert_clean(page)
+
+
+def test_if_whatsapp_is_blocked_the_visitor_gets_a_button(page, device):
+    page.evaluate("window.open = function () { return null; }")
+    page.fill("#en-name", "Test Person")
+    page.fill("#en-tel", "98765 43210")
+    page.locator("#plan button").click()
+    page.locator("#plan-done").wait_for(state="visible")
+    assert page.inner_text("#done-wa") .strip().lower() == "send on whatsapp"
+    assert unquote(page.get_attribute("#done-wa", "href")).startswith("https://wa.me/919611186606?text=")
     assert_clean(page)
 
 
