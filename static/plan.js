@@ -1,7 +1,8 @@
 /* The planner in the banner, the enquiry form it feeds, and the story films.
    An enquiry is saved to the leads sheet (data-leads) and, in the same tap, WhatsApp opens with the same details
    typed in, so the visitor only has to press Send. WhatsApp is opened inside the tap itself (browsers block it
-   later), and the save is sent with keepalive so it finishes even when the phone switches to WhatsApp. */
+   later), and the save is sent with keepalive so it finishes even when the phone switches to WhatsApp.
+   The page says "Thank you" only once the enquiry is saved. If it is not, the visitor is asked to press Send. */
 (function () {
   function planUrl(number, template, v) {
     return "https://wa.me/" + number + "?text=" + encodeURIComponent(template.replace(/\{(\w+)\}/g, function (m, k) { return k in v ? v[k] : m; }));
@@ -73,7 +74,7 @@
       .catch(function () { return false; }).then(function (ok) { clearTimeout(timer); return ok; });
   }
   form.addEventListener("submit", function (e) {
-    var name = $("en-name").value.trim(), code = $("en-cc").value, tel = mobile($("en-tel").value, code), v, wa, tab = null;
+    var name = $("en-name").value.trim(), code = $("en-cc").value, tel = mobile($("en-tel").value, code), first = name.split(" ")[0], v, wa, tab = null;
     e.preventDefault();
     $("er-name").textContent = name.length < 2 ? "Please enter your name." : "";
     $("er-tel").textContent = tel ? "" : code === "91" ? "Please enter a 10-digit mobile number, or pick your country." : code ? "Please check the number." : "Please start with + and your country code.";
@@ -83,15 +84,20 @@
     wa = planUrl(form.getAttribute("data-number"), form.getAttribute("data-message"), v);
     /* A robot that filled the hidden field gets no WhatsApp. */
     if (!$("en-site").value) { tab = window.open(wa, "_blank"); if (tab) tab.opener = null; }
-    $("done-title").textContent = "Thank you, " + name.split(" ")[0] + ".";
+    $("done-title").textContent = "One last step, " + first + ".";
     $("done-text").textContent = tab ? "WhatsApp has opened with your details. Press Send there and we will reply within a day."
-      : "One last step: tap below and press Send in WhatsApp, so we can reply within a day.";
+      : "Tap below and press Send in WhatsApp, so we can reply within a day.";
     $("done-wa").textContent = tab ? "Open WhatsApp again" : "Send on WhatsApp";
     $("done-wa").href = wa; $("done-wa").hidden = false;
     form.hidden = true; $("plan-done").hidden = false; $("plan-done").focus({ preventScroll: true });
     $("plan-done").scrollIntoView({ block: "center" });
     save({ name: name, mobile: tel, journey: v.circuit, month: v.month, travellers: v.travellers, website: $("en-site").value,
            from: query.get("from") || document.referrer || "direct", device: innerWidth <= 820 ? "phone" : "computer" }).then(function (saved) {
+      if (saved) $("done-title").textContent = "Thank you, " + first + ".";
+      else {   /* "may not": when the answer is lost on the way, the sheet can still have the enquiry */
+        $("done-text").textContent = "Your details may not have reached us. Press Send in WhatsApp and we will reply within a day.";
+        $("done-wa").textContent = "Send on WhatsApp";
+      }
       /* Counted without the name or the number. generate_lead is Google Analytics' own name for an enquiry. */
       if (window.track) window.track(saved ? "generate_lead" : "enquiry_not_saved", { journey: v.circuit, month: v.month, travellers: v.travellers, from: query.get("from") || "", whatsapp: tab ? "opened" : "blocked" });
     });

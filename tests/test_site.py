@@ -72,7 +72,21 @@ def test_an_enquiry_needs_a_name_and_a_number_then_opens_whatsapp(page, device):
     assert link == opened[0] and page.locator("#done-wa").is_visible()
     page.wait_for_timeout(300)
     assert len(saved) == 1 and saved[0]["name"] == "Test Person" and saved[0]["mobile"] == "9876543210"
+    assert "thank you, test" in page.inner_text("#done-title").lower()
     fully_visible(page, "#done-wa", "the WhatsApp button after an enquiry")
+    assert_clean(page)
+
+
+def test_an_enquiry_that_is_not_saved_is_not_thanked(page, device):
+    """The save fails (conftest blocks it), so the visitor is asked to press Send in WhatsApp."""
+    page.fill("#en-name", "Test Person")
+    page.fill("#en-tel", "98765 43210")
+    page.locator("#plan button").click()
+    page.get_by_text("Your details may not have reached us.").wait_for(state="visible")
+    assert "thank you" not in page.inner_text("#plan-done").lower()
+    assert page.inner_text("#done-wa").strip().lower() == "send on whatsapp"
+    assert unquote(page.get_attribute("#done-wa", "href")).startswith("https://wa.me/919611186606?text=")
+    fully_visible(page, "#done-wa", "the WhatsApp button after an enquiry that was not saved")
     assert_clean(page)
 
 
